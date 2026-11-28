@@ -42,7 +42,7 @@ function OrderTracker({ status, label }) {
         {stepLabels.map((label, i) => (
           <span
             key={label}
-            className={`text-[9px] uppercase tracking-[-0.005em] ${
+            className={`text-[12px] font-medium ${
               i === current
                 ? "text-signal font-medium"
                 : i < current
@@ -77,10 +77,10 @@ export default async function OrdersPage() {
   const { orders, failed } = await getUserOrders(session.user.id);
 
   return (
-    <div className="bg-white p-8">
+    <div className="card-quiet p-6 sm:p-8">
       <div className="flex items-center gap-2.5 mb-8 pb-5 border-b border-stone-100">
         <Package size={14} strokeWidth={1.5} className="text-smoke" />
-        <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">
+        <span className="text-[18px] font-semibold text-ink">
           My Orders{orders.length > 0 && ` · ${orders.length}`}
         </span>
       </div>
@@ -96,9 +96,9 @@ export default async function OrdersPage() {
           <p className="text-[12px] text-smoke mb-7">When you place an order, it&apos;ll show up here</p>
           <Link
             href="/shop"
-            className="bg-ink text-paper text-[11px] uppercase tracking-[2.5px] px-7 py-3 hover:bg-signal transition-colors"
+            className="btn-primary"
           >
-            Start Shopping
+            Start shopping
           </Link>
         </div>
       ) : (
@@ -106,7 +106,7 @@ export default async function OrdersPage() {
           {orders.map((order) => (
             <div
               key={order._id}
-              className="border border-stone-100 hover:border-stone-200 transition-colors p-5 sm:p-6"
+              className="rounded-2xl border border-haze-dark hover:border-ink/20 transition-colors p-5 sm:p-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -136,7 +136,7 @@ export default async function OrdersPage() {
                 </div>
                 <Link
                   href={`/account/orders/${encodeURIComponent(order.orderNumber)}`}
-                  className="text-[11px] uppercase tracking-[2px] text-signal hover:text-ink transition-colors shrink-0"
+                  className="text-[14px] font-semibold text-ink hover:text-smoke transition-colors shrink-0"
                 >
                   View →
                 </Link>

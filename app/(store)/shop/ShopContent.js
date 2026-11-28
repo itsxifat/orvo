@@ -155,7 +155,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
             searchQuery ? "mt-4" : ""
           }`}
         >
-          <h1 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1] tracking-[-0.04em] text-ink">
+          <h1 className="text-[clamp(2rem,8vw,4rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink">
             {title}
           </h1>
           <p className="pb-1.5 text-[14px] tabular-nums text-smoke md:pb-2 md:text-[15px]">
@@ -170,12 +170,12 @@ export default function ShopContent({ initial = null, categories: served = [] })
           <button
             type="button"
             onClick={() => setFiltersOpen(true)}
-            className="press inline-flex items-center gap-2.5 rounded-full bg-paper-pure px-4 py-2.5 text-[14px] font-semibold text-ink shadow-soft transition-shadow duration-base ease-swift hover:shadow-lift sm:px-5 sm:py-3 sm:text-[14.5px]"
+            className="press inline-flex items-center gap-2.5 rounded-full bg-paper-pure px-4 py-2.5 text-[14px] font-semibold text-ink shadow-soft transition-shadow duration-base ease-swift hover:shadow-lift sm:px-5 sm:py-3 sm:text-[15px]"
           >
             <SlidersHorizontal size={16} strokeWidth={2.2} />
             Filters
             {chips.length > 0 && (
-              <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-ink text-paper-pure flex items-center justify-center text-[12px] font-bold tabular-nums">
+              <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-ink text-paper-pure flex items-center justify-center text-[12px] font-semibold tabular-nums">
                 {chips.length}
               </span>
             )}
@@ -194,7 +194,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
               onClick={() => setSortOpen((v) => !v)}
               aria-haspopup="listbox"
               aria-expanded={sortOpen}
-              className="press inline-flex items-center gap-2 rounded-full bg-paper-pure px-4 py-2.5 text-[14px] font-semibold text-ink shadow-soft transition-shadow duration-base ease-swift hover:shadow-lift sm:px-5 sm:py-3 sm:text-[14.5px]"
+              className="press inline-flex items-center gap-2 rounded-full bg-paper-pure px-4 py-2.5 text-[14px] font-semibold text-ink shadow-soft transition-shadow duration-base ease-swift hover:shadow-lift sm:px-5 sm:py-3 sm:text-[15px]"
             >
               <span className="hidden font-normal text-smoke sm:inline">Sort</span>
               <span className="sm:hidden">{activeSort.short}</span>
@@ -225,7 +225,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
                         setSort(o.value);
                       }
                     }}
-                    className={`block w-full rounded-xl px-4 py-2.5 text-left text-[14.5px] transition-colors duration-fast ease-swift ${
+                    className={`block w-full rounded-xl px-4 py-2.5 text-left text-[15px] transition-colors duration-fast ease-swift ${
                       o.value === sort
                         ? "bg-haze font-semibold text-ink"
                         : "text-smoke hover:bg-haze hover:text-ink"
@@ -247,7 +247,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
                 type="button"
                 onClick={() => dropParam(chip.key)}
                 aria-label={`Remove filter: ${chip.label}`}
-                className="press group inline-flex items-center gap-2 rounded-full bg-ink py-2 pl-4 pr-3 text-[13.5px] font-medium text-paper-pure transition-colors duration-fast ease-swift hover:bg-ink-soft"
+                className="press group inline-flex items-center gap-2 rounded-full bg-ink py-2 pl-4 pr-3 text-[14px] font-medium text-paper-pure transition-colors duration-fast ease-swift hover:bg-ink-soft"
               >
                 {chip.label}
                 <X size={13} strokeWidth={2.6} className="opacity-60 group-hover:opacity-100" />
@@ -256,7 +256,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
             <button
               type="button"
               onClick={clearAll}
-              className="text-[13.5px] font-semibold text-smoke hover:text-ink transition-colors ml-1"
+              className="text-[14px] font-semibold text-smoke hover:text-ink transition-colors ml-1"
             >
               Clear all
             </button>
@@ -272,7 +272,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
               <span className="w-8 h-8 rounded-full bg-beam flex items-center justify-center">
                 <Sparkles size={15} className="text-ink" />
               </span>
-              <h2 className="text-[20px] font-bold text-ink tracking-[-0.03em]">Featured</h2>
+              <h2 className="text-[20px] font-semibold text-ink tracking-[-0.03em]">Featured</h2>
             </div>
             <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-4">
               {highlights.map((product) => (
@@ -288,7 +288,7 @@ export default function ShopContent({ initial = null, categories: served = [] })
           </div>
         ) : products.length === 0 ? (
           <div className="rounded-4xl bg-paper-pure px-6 py-16 text-center shadow-soft md:py-24">
-            <p className="text-[21px] font-bold tracking-[-0.03em] text-ink md:text-[24px]">Nothing here yet</p>
+            <p className="text-[21px] font-semibold tracking-[-0.03em] text-ink md:text-[24px]">Nothing here yet</p>
             <p className="mx-auto mt-2 max-w-[40ch] text-[15px] leading-relaxed text-smoke">
               No products match this combination. Try loosening a filter or two.
             </p>

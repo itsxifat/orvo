@@ -131,7 +131,7 @@ test("checkout, cash on delivery: a website order in the ERP, holding its stock"
   await page.getByRole("button", { name: /Place Order/ }).click();
 
   await expect(page).toHaveURL(/\/order-confirmation\/[A-Z0-9-]+$/);
-  await expect(page.getByRole("heading", { name: "Order Placed Successfully!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Order placed" })).toBeVisible();
   const orderNo = (await page.getByTestId("order-number").innerText()).trim();
   await expect(page.getByTestId("order-total")).toHaveText("Tk 1,310");
 
@@ -204,7 +204,7 @@ test("sign in, check out as the account, and find the order under the account", 
   await expect(page.getByLabel("Phone Number *")).toHaveValue(shopper.phone);
   await fillAddress(page);
   await page.getByRole("button", { name: /Place Order/ }).click();
-  await expect(page.getByRole("heading", { name: "Order Placed Successfully!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Order placed" })).toBeVisible();
   const orderNo = (await page.getByTestId("order-number").innerText()).trim();
 
   await page.goto("/account/orders");

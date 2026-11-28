@@ -25,23 +25,19 @@ export default function PromoBanner({ promoBanner }) {
   return (
     <section className="container-custom py-8 md:py-12">
       <Reveal className="relative overflow-hidden rounded-4xl bg-ink text-paper-pure md:rounded-5xl">
-        {/* Soft glows so the slab isn't flat */}
-        <div aria-hidden className="absolute -right-16 -top-24 h-[420px] w-[420px] rounded-full bg-beam/20 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-32 left-1/4 h-[380px] w-[380px] rounded-full bg-signal/15 blur-3xl" />
-
         <div className="relative grid grid-cols-1 items-center gap-10 p-7 sm:p-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:p-16">
           <div>
             {/* Phone: the number sits in the copy, at a size that reads as a
                 stamp on the offer rather than as decoration cropped off-screen. */}
             {badge && (
-              <div className="mb-5 flex h-[92px] w-[92px] animate-float items-center justify-center rounded-full bg-beam lg:hidden">
-                <span className="text-[34px] font-bold leading-none tracking-[-0.05em] text-ink">
+              <div className="mb-5 flex h-[92px] w-[92px] items-center justify-center rounded-full bg-beam lg:hidden">
+                <span className="text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">
                   {badge}
                 </span>
               </div>
             )}
 
-            <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+            <h2 className="text-[clamp(2rem,8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
               {main && <>{main} </>}
               <span className="text-beam">{highlight}</span>
             </h2>
@@ -71,14 +67,14 @@ export default function PromoBanner({ promoBanner }) {
             </div>
 
             {promoBanner.note && (
-              <p className="mt-5 text-[13.5px] text-white/40">{promoBanner.note}</p>
+              <p className="mt-5 text-[14px] text-white/55">{promoBanner.note}</p>
             )}
           </div>
 
           {badge && (
             <div className="hidden items-center justify-center lg:flex">
-              <div className="relative flex h-[300px] w-[300px] animate-float items-center justify-center rounded-full bg-beam">
-                <span className="text-[clamp(3rem,7vw,5.5rem)] font-bold leading-none tracking-[-0.05em] text-ink">
+              <div className="relative flex h-[300px] w-[300px] items-center justify-center rounded-full bg-beam">
+                <span className="text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
                   {badge}
                 </span>
               </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Truck, RefreshCw, Sparkles, ArrowUpRight } from "lucide-react";
+import { Truck, RefreshCw, ArrowUpRight } from "lucide-react";
 import { useSettings } from "@/context/SettingsContext";
 
 // The strip above the navbar.
@@ -38,10 +38,14 @@ function Pill({ Icon, label, href, className = "" }) {
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 rounded-full border border-haze-dark bg-paper-pure/70 pl-1.5 pr-4 py-1.5 text-[13px] font-medium text-ink/75 hover:text-ink hover:border-ink/25 hover:bg-paper-pure transition-all duration-200 ${className}`}
+      className={`group inline-flex items-center gap-1.5 rounded-full border border-haze-dark bg-paper-pure/70 pl-2.5 pr-4 py-1.5 text-[13px] font-medium text-ink/75 hover:text-ink hover:border-ink/25 hover:bg-paper-pure transition-colors duration-fast ease-swift ${className}`}
     >
-      <span className="w-6 h-6 rounded-full bg-beam flex items-center justify-center shrink-0">
-        <Icon size={13} strokeWidth={2.2} className="text-ink" />
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+        {Icon ? (
+          <Icon size={15} strokeWidth={1.75} className="text-ink/60" />
+        ) : (
+          <span className="h-2 w-2 rounded-full bg-beam" />
+        )}
       </span>
       {label}
     </Link>
@@ -68,7 +72,7 @@ export default function TopStrip({ text, link }) {
     );
 
     const cls =
-      "group inline-flex items-center gap-2.5 rounded-full bg-beam text-ink px-5 py-1.5 text-[13.5px] font-semibold max-w-full";
+      "group inline-flex items-center gap-2.5 rounded-full bg-beam text-ink px-5 py-1.5 text-[14px] font-semibold max-w-full";
 
     return (
       <div className="h-12 bg-paper flex items-center justify-center px-5">
@@ -86,7 +90,7 @@ export default function TopStrip({ text, link }) {
   const promises = [
     { Icon: Truck, label: deliveryPromise(settings?.shipping), href: "/shipping" },
     { Icon: RefreshCw, label: "7-day easy exchange", href: "/returns" },
-    { Icon: Sparkles, label: "New arrivals", href: "/shop?newArrival=true" },
+    { Icon: null, label: "New arrivals", href: "/shop?newArrival=true" },
   ];
 
   return (

@@ -17,29 +17,12 @@ function getInitials(name) {
 export default function Testimonials({ testimonials = [] }) {
   if (testimonials.length === 0) return null;
 
-  const average =
-    testimonials.reduce((sum, t) => sum + (t.rating || 5), 0) / testimonials.length;
-
   return (
     <section className="py-12 md:py-20">
       <div className="container-custom">
+        {/* No average and no "verified" stamp: these are quotes the shop
+            chose to show, not a review system, so they are presented as such. */}
         <SectionHead title="Worn and rated" />
-
-        <div className="-mt-3 mb-7 flex items-center gap-3 md:-mt-4 md:mb-8">
-          <div className="flex gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                size={16}
-                className={i < Math.round(average) ? "fill-beam text-beam" : "fill-haze-dark text-haze-dark"}
-              />
-            ))}
-          </div>
-          <p className="text-[14px] text-smoke tabular-nums">
-            {average.toFixed(1)} average · {testimonials.length} review
-            {testimonials.length === 1 ? "" : "s"}
-          </p>
-        </div>
       </div>
 
       {/* Snapped, so a flick lands on a card instead of halfway between two.
@@ -60,19 +43,17 @@ export default function Testimonials({ testimonials = [] }) {
                 ))}
               </div>
 
-              <blockquote className="mt-4 flex-1 text-[15px] leading-[1.65] text-ink/80 sm:mt-5 sm:text-[15.5px]">
+              <blockquote className="mt-4 flex-1 text-[15px] leading-[1.65] text-ink/80 sm:mt-5 sm:text-[16px]">
                 {t.text}
               </blockquote>
 
               <figcaption className="mt-6 flex items-center gap-3 sm:mt-7">
-                <span className="w-11 h-11 rounded-full bg-beam text-ink flex items-center justify-center text-[14px] font-bold shrink-0">
+                <span className="w-11 h-11 rounded-full bg-beam text-ink flex items-center justify-center text-[14px] font-semibold shrink-0">
                   {getInitials(t.name)}
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-semibold text-ink truncate">{t.name}</span>
-                  <span className="block text-[13px] text-smoke truncate">
-                    {t.location ? `${t.location} · ` : ""}Verified purchase
-                  </span>
+                  {t.location && <span className="block text-[13px] text-smoke truncate">{t.location}</span>}
                 </span>
               </figcaption>
             </figure>

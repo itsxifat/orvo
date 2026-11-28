@@ -34,8 +34,8 @@ const TONES = {
     name: "text-paper-pure group-hover:text-beam",
     price: "text-beam",
     shelf: "text-paper-pure",
-    was: "text-white/35",
-    muted: "text-white/45",
+    was: "text-white/55",
+    muted: "text-white/55",
     sizeOpen: "border-white/15 text-white/70",
     sizeGone: "border-white/10 text-white/25 line-through",
     urgent: "text-signal-light",
@@ -107,7 +107,7 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
               className={cn(
                 "absolute bottom-2.5 right-2.5 z-20 flex h-10 w-10 items-center justify-center rounded-full transition-[opacity,transform,background-color] duration-base ease-swift active:scale-95 sm:bottom-3 sm:right-3 sm:h-11 sm:w-11",
                 "can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:focus-visible:opacity-100",
-                tone === "dark" ? "bg-beam text-ink shadow-beam" : "bg-paper-pure text-ink shadow-soft hover:bg-beam"
+                tone === "dark" ? "bg-beam text-ink hover:bg-beam-dark" : "bg-paper-pure text-ink shadow-soft hover:bg-beam"
               )}
             >
               <Plus size={18} strokeWidth={2.4} />
@@ -118,7 +118,7 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
 
       <div className={cn("flex min-w-0 flex-1 flex-col px-0.5 pt-3 sm:pt-4", tone === "dark" && "px-1 pb-1 sm:px-1.5")}>
         <Link href={`/shop/${product.slug}`} className="block min-w-0">
-          <h3 className={cn("line-clamp-2 break-words text-[14px] font-semibold leading-snug tracking-[-0.015em] transition-colors duration-base ease-swift sm:line-clamp-1 sm:text-[15px]", t.name)}>
+          <h3 className={cn("line-clamp-2 break-words text-[14px] font-semibold leading-snug transition-colors duration-base ease-swift sm:line-clamp-1 sm:text-[15px]", t.name)}>
             {product.name}
           </h3>
         </Link>
@@ -127,16 +127,16 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
           {price === null ? (
             <>
               <span className={cn("text-[15px] font-semibold", t.shelf)}>{formatPrice(regularPrice)}</span>
-              <span className={cn("text-[12.5px]", t.muted)}>Sale price at launch</span>
+              <span className={cn("text-[13px]", t.muted)}>Sale price at launch</span>
             </>
           ) : (
             <>
-              <span className={cn("text-[16px] font-bold tracking-[-0.02em] sm:text-[17px]", t.price)}>
+              <span className={cn("text-[16px] font-semibold tracking-[-0.02em] sm:text-[17px]", t.price)}>
                 {ranged && "From "}
                 {formatPrice(price)}
               </span>
               {regularPrice > price && (
-                <s className={cn("text-[12.5px] sm:text-[13px]", t.was)}>
+                <s className={cn("text-[13px] sm:text-[13px]", t.was)}>
                   <span className="sr-only">Regular price </span>
                   {formatPrice(regularPrice)}
                 </s>
@@ -153,18 +153,18 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
               return (
                 <span
                   key={s.size}
-                  className={cn("max-w-full break-words rounded-full border px-2 py-0.5 text-[11.5px] leading-tight", open ? t.sizeOpen : t.sizeGone)}
+                  className={cn("max-w-full break-words rounded-full border px-2 py-0.5 text-[12px] leading-tight", open ? t.sizeOpen : t.sizeGone)}
                 >
                   {s.size}
                 </span>
               );
             })}
-            {sizes.length > 5 && <span className={cn("px-1 py-0.5 text-[11.5px]", t.muted)}>+{sizes.length - 5}</span>}
+            {sizes.length > 5 && <span className={cn("px-1 py-0.5 text-[12px]", t.muted)}>+{sizes.length - 5}</span>}
           </div>
         )}
 
         {!closed && remaining !== null && (
-          <p className={cn("mt-2 text-[12.5px]", !soldOut && remaining <= 5 ? cn("font-medium", t.urgent) : t.muted)}>
+          <p className={cn("mt-2 text-[13px]", !soldOut && remaining <= 5 ? cn("font-medium", t.urgent) : t.muted)}>
             {soldOut ? "Sold out at this price" : remaining <= 5 ? `Only ${remaining} left` : `${remaining} left at this price`}
           </p>
         )}

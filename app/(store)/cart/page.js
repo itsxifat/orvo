@@ -25,7 +25,7 @@ function ShippingMeter({ subtotal, threshold }) {
         >
           <Truck size={16} strokeWidth={2.2} className={unlocked ? "text-beam" : "text-ink"} />
         </span>
-        <p className="text-[14.5px] font-semibold text-ink">
+        <p className="text-[15px] font-semibold text-ink">
           {unlocked ? "Free delivery unlocked" : `${formatPrice(remaining)} to free delivery`}
         </p>
       </div>
@@ -104,7 +104,7 @@ export default function CartPage() {
     <div className="container-custom pb-28 lg:pb-16">
       <div className="pb-6 pt-5 md:pb-8 md:pt-10">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <h1 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1] tracking-[-0.04em] text-ink">
+          <h1 className="text-[clamp(2rem,8vw,4rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink">
             Bag
           </h1>
           <p className="pb-1.5 text-[14px] tabular-nums text-smoke md:pb-2 md:text-[15px]">
@@ -118,12 +118,12 @@ export default function CartPage() {
           <span className="w-16 h-16 rounded-full bg-haze flex items-center justify-center mx-auto">
             <ShoppingBag size={26} strokeWidth={1.8} className="text-smoke" />
           </span>
-          <p className="mt-6 text-[22px] font-bold tracking-[-0.03em] text-ink md:text-[26px]">Nothing in the bag</p>
+          <p className="mt-6 text-[22px] font-semibold tracking-[-0.03em] text-ink md:text-[26px]">Nothing in the bag</p>
           <p className="text-[15px] text-smoke mt-2 max-w-[40ch] mx-auto leading-relaxed">
             Pieces you add will collect here, with sizes and totals kept until you check out.
           </p>
           <Link href="/shop" className="btn-beam mt-8">
-            Browse the catalogue
+            Browse the shop
           </Link>
         </div>
       ) : (
@@ -161,11 +161,11 @@ export default function CartPage() {
                         >
                           {item.name}
                         </Link>
-                        <p className="text-[13.5px] text-smoke mt-1">
+                        <p className="text-[14px] text-smoke mt-1">
                           Size {item.size}
                           {item.sku ? ` · ${item.sku}` : ""}
                         </p>
-                        <p className="text-[13.5px] text-smoke tabular-nums">
+                        <p className="text-[14px] text-smoke tabular-nums">
                           {formatPrice(item.price)} each
                         </p>
                       </div>
@@ -187,7 +187,7 @@ export default function CartPage() {
                         </span>
                         <Link
                           href="/shop"
-                          className="text-[12.5px] font-medium text-smoke underline decoration-haze-dark underline-offset-4 transition-colors duration-fast ease-swift hover:text-ink"
+                          className="text-[13px] font-medium text-smoke underline decoration-haze-dark underline-offset-4 transition-colors duration-fast ease-swift hover:text-ink"
                         >
                           See something similar
                         </Link>
@@ -205,7 +205,7 @@ export default function CartPage() {
                         >
                           <Minus size={13} strokeWidth={2.4} />
                         </button>
-                        <span className="w-8 text-center text-[14.5px] font-semibold tabular-nums">
+                        <span className="w-8 text-center text-[15px] font-semibold tabular-nums">
                           {item.quantity}
                         </span>
                         <button
@@ -218,7 +218,7 @@ export default function CartPage() {
                         </button>
                       </div>
                       {typeof item.maxStock === "number" && item.quantity >= item.maxStock && (
-                        <span className="order-3 text-[12.5px] text-smoke sm:order-none">
+                        <span className="order-3 text-[13px] text-smoke sm:order-none">
                           {item.maxStock} in stock
                         </span>
                       )}
@@ -227,7 +227,7 @@ export default function CartPage() {
                           <WasPrice amount={item.regularPrice * item.quantity} className="text-[13px]" />
                         )}
                         <span
-                          className={`text-[17px] font-bold tracking-[-0.02em] tabular-nums sm:text-[18px] ${
+                          className={`text-[17px] font-semibold tracking-[-0.02em] tabular-nums sm:text-[18px] ${
                             item.regularPrice > item.price ? "text-signal" : "text-ink"
                           }`}
                         >
@@ -243,7 +243,7 @@ export default function CartPage() {
 
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 mt-2 text-[14.5px] font-medium text-smoke hover:text-ink transition-colors"
+              className="inline-flex items-center gap-2 mt-2 text-[15px] font-medium text-smoke hover:text-ink transition-colors"
             >
               <ArrowLeft size={16} strokeWidth={2.2} />
               Keep shopping
@@ -253,8 +253,8 @@ export default function CartPage() {
           {/* ── Summary ───────────────────────────────────────────────────── */}
           <aside className="lg:sticky lg:top-[calc(var(--header-h)+16px)]">
             <div className="rounded-4xl bg-ink text-paper-pure p-7">
-              <p className="text-[13px] text-white/40">Summary</p>
-              <p className="text-[26px] font-bold tracking-[-0.03em] mt-1 mb-6">Order total</p>
+              <p className="text-[13px] text-white/55">Summary</p>
+              <p className="text-[26px] font-semibold tracking-[-0.03em] mt-1 mb-6">Order total</p>
 
               <dl className="space-y-3.5 text-[15px]">
                 <div className="flex justify-between">
@@ -279,7 +279,7 @@ export default function CartPage() {
 
               <div className="flex items-end justify-between">
                 <span className="text-[15px] text-white/50">Total</span>
-                <span className="text-[32px] font-bold tabular-nums leading-none tracking-[-0.03em]">
+                <span className="text-[32px] font-semibold tabular-nums leading-none tracking-[-0.03em]">
                   {formatPrice(total)}
                 </span>
               </div>
@@ -293,7 +293,7 @@ export default function CartPage() {
                 />
               </Link>
 
-              <p className="text-[13px] text-white/35 mt-4 leading-relaxed text-center">
+              <p className="text-[13px] text-white/55 mt-4 leading-relaxed text-center">
                 {freeShipping ? "Taxes included." : "Taxes included. Delivery is added at checkout."}
                 {cod ? " Cash on delivery available." : ""}
               </p>
@@ -319,10 +319,10 @@ export default function CartPage() {
           >
             <div className="container-custom flex items-center gap-4 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] text-smoke">
+                <p className="text-[13px] text-smoke">
                   Total{freeShipping ? " · free delivery" : " · delivery at checkout"}
                 </p>
-                <p className="text-[19px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-ink">
+                <p className="text-[19px] font-semibold leading-tight tracking-[-0.03em] tabular-nums text-ink">
                   {formatPrice(total)}
                 </p>
               </div>

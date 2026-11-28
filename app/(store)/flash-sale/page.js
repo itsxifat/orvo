@@ -25,7 +25,7 @@ export async function generateMetadata() {
     ? `Coming soon at ${siteName}: ${upcoming.map((s) => s.title).slice(0, 3).join(", ")}. Limited-time prices on limited stock.`
     : `Limited-time prices on limited stock at ${siteName}. When a deal's gone, it's gone.`;
   return pageMetadata({
-    title: off > 0 ? `Flash Sale — up to ${off}% off` : "Flash Sale",
+    title: off > 0 ? `Flash sale — up to ${off}% off` : "Flash sale",
     description: clip(description, 160),
     path: "/flash-sale",
     siteName,
@@ -78,19 +78,19 @@ export default async function FlashSaleHubPage() {
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-smoke">
           <Link href="/" className="transition-colors hover:text-ink">Home</Link>
           <ChevronRight size={13} strokeWidth={2} className="text-smoke-light" />
-          <span aria-current="page" className="text-ink">Flash Sale</span>
+          <span aria-current="page" className="text-ink">Flash sale</span>
         </nav>
 
         <div className="relative mt-5 overflow-hidden rounded-4xl bg-ink p-6 text-paper-pure sm:p-10 md:mt-6 md:rounded-5xl lg:p-12">
-          <div aria-hidden className="absolute -top-24 right-1/4 h-[420px] w-[420px] rounded-full bg-signal/20 blur-3xl" />
-          <div aria-hidden className="absolute -bottom-32 -left-16 h-[360px] w-[360px] rounded-full bg-beam/15 blur-3xl" />
 
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-signal px-3 py-1.5 text-[12px] font-semibold text-white">
-              <Zap size={13} fill="currentColor" strokeWidth={0} />
-              {live.length ? "Live now" : upcoming.length ? "Coming soon" : "Flash sale"}
-            </span>
-            <h1 className="mt-4 text-[clamp(2.2rem,8vw,4.4rem)] font-bold leading-[1] tracking-[-0.04em]">Flash Sale</h1>
+            {(live.length > 0 || upcoming.length > 0) && (
+              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-signal px-3 py-1.5 text-[12px] font-semibold text-white">
+                <Zap size={13} fill="currentColor" strokeWidth={0} />
+                {live.length ? "Live now" : "Coming soon"}
+              </span>
+            )}
+            <h1 className="text-[clamp(2.2rem,8vw,4.4rem)] font-semibold leading-[1] tracking-[-0.03em]">Flash sale</h1>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-white/55 sm:text-[16px]">
               Limited-time prices on limited stock. When a deal&apos;s gone, it&apos;s gone.
             </p>
@@ -114,8 +114,8 @@ export default async function FlashSaleHubPage() {
                       className="group flex items-center justify-between gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10 transition-colors duration-base ease-swift hover:bg-white/10"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-[14.5px] font-semibold text-paper-pure group-hover:text-beam">{s.title}</span>
-                        <span className="mt-0.5 block text-[12.5px] text-white/45">
+                        <span className="block truncate text-[15px] font-semibold text-paper-pure group-hover:text-beam">{s.title}</span>
+                        <span className="mt-0.5 block text-[13px] text-white/55">
                           {s.endsAt ? (
                             <>Ends in <CountdownText target={s.endsAt} className="font-semibold text-beam" /></>
                           ) : (
@@ -123,7 +123,7 @@ export default async function FlashSaleHubPage() {
                           )}
                         </span>
                       </span>
-                      <ArrowDown size={16} strokeWidth={2.2} className="shrink-0 text-white/40 group-hover:text-beam" />
+                      <ArrowDown size={16} strokeWidth={2.2} className="shrink-0 text-white/55 group-hover:text-beam" />
                     </a>
                   </li>
                 ))}
@@ -140,7 +140,7 @@ export default async function FlashSaleHubPage() {
 
         {!live.length && (
           <div className="card-quiet px-6 py-14 text-center">
-            <p className="text-[20px] font-bold tracking-[-0.02em] text-ink">No flash sale on right now</p>
+            <p className="text-[20px] font-semibold tracking-[-0.02em] text-ink">No flash sale on right now</p>
             <p className="mx-auto mt-2 max-w-sm text-[15px] text-smoke">
               {upcoming.length ? "The next one is on its way — see what's coming below." : "Check back soon — new deals drop regularly."}
             </p>

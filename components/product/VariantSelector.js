@@ -81,15 +81,15 @@ function StockLine({ selected, error }) {
 
   const deal = selected.flash;
   let dot = "bg-emerald-500";
-  let text = "In stock, ships in 24 hours";
+  let text = "In stock";
   if (selected.stock === 0) {
     dot = "bg-smoke";
     text = "Out of stock";
   } else if (deal && deal.remaining > 0 && deal.remaining <= 10) {
-    dot = "bg-signal animate-pulse-dot";
+    dot = "bg-signal";
     text = `Only ${deal.remaining} left at this price`;
   } else if (selected.stock <= 5) {
-    dot = "bg-signal animate-pulse-dot";
+    dot = "bg-signal";
     text = `Only ${selected.stock} left`;
   }
   return (

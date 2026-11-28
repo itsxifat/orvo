@@ -15,7 +15,7 @@ const Select = forwardRef(function Select(
         <select
           ref={ref}
           className={cn(
-            "w-full rounded-2xl border bg-paper-pure pl-5 pr-11 py-3.5 text-[15px] text-ink transition-all duration-200 appearance-none cursor-pointer focus:outline-none focus:ring-2",
+            "w-full rounded-2xl border bg-paper-pure pl-5 pr-11 py-3.5 text-[15px] text-ink transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 appearance-none cursor-pointer focus:outline-none focus:ring-2",
             error
               ? "border-signal focus:border-signal focus:ring-signal/15"
               : "border-haze-dark focus:border-ink focus:ring-ink/10",

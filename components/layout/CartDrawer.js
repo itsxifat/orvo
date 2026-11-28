@@ -31,13 +31,14 @@ export default function CartDrawer() {
 
       <aside
         aria-hidden={!isDrawerOpen}
-        className={`fixed inset-y-3 right-3 z-[75] flex w-[92%] max-w-[440px] flex-col overflow-hidden rounded-4xl bg-paper-pure shadow-pop transition-transform duration-slow ease-soft ${
-          isDrawerOpen ? "translate-x-0" : "translate-x-[calc(100%+1rem)]"
+        inert={isDrawerOpen ? undefined : ""}
+        className={`fixed inset-y-3 right-3 z-[75] flex w-[92%] max-w-[440px] flex-col overflow-hidden rounded-4xl bg-paper-pure shadow-pop transition-[transform,visibility] duration-slow ease-soft ${
+          isDrawerOpen ? "translate-x-0" : "invisible translate-x-[calc(100%+4rem)]"
         }`}
       >
         <div className="flex items-center justify-between px-6 h-[70px] shrink-0">
           <div className="flex items-baseline gap-2.5">
-            <p className="text-[20px] font-bold text-ink tracking-[-0.03em]">Your bag</p>
+            <p className="text-[20px] font-semibold text-ink tracking-[-0.03em]">Your bag</p>
             <span className="text-[14px] text-smoke tabular-nums">{unitCount}</span>
           </div>
           <button
@@ -56,8 +57,8 @@ export default function CartDrawer() {
                 <ShoppingBag size={26} strokeWidth={1.8} className="text-smoke" />
               </span>
               <div>
-                <p className="text-[19px] font-bold text-ink tracking-[-0.03em]">Bag is empty</p>
-                <p className="text-[14.5px] text-smoke mt-1.5 max-w-[30ch] leading-relaxed">
+                <p className="text-[19px] font-semibold text-ink tracking-[-0.03em]">Bag is empty</p>
+                <p className="text-[15px] text-smoke mt-1.5 max-w-[30ch] leading-relaxed">
                   Add a piece and it will hold here until you check out.
                 </p>
               </div>
@@ -122,7 +123,7 @@ export default function CartDrawer() {
                             >
                               <Minus size={12} strokeWidth={2.4} />
                             </button>
-                            <span className="w-7 text-center text-[13.5px] font-semibold tabular-nums">
+                            <span className="w-7 text-center text-[14px] font-semibold tabular-nums">
                               {item.quantity}
                             </span>
                             <button
@@ -142,7 +143,7 @@ export default function CartDrawer() {
                               <WasPrice amount={item.regularPrice * item.quantity} className="text-[12px]" />
                             )}
                             <span
-                              className={`text-[15.5px] font-bold tabular-nums tracking-[-0.02em] ${
+                              className={`text-[16px] font-semibold tabular-nums tracking-[-0.02em] ${
                                 item.regularPrice > item.price ? "text-signal" : "text-ink"
                               }`}
                             >
@@ -164,11 +165,11 @@ export default function CartDrawer() {
             <div className="rounded-3xl bg-ink text-paper-pure p-6">
               <div className="flex items-end justify-between">
                 <span className="text-[14px] text-white/50">Subtotal</span>
-                <span className="text-[26px] font-bold tabular-nums leading-none tracking-[-0.03em]">
+                <span className="text-[26px] font-semibold tabular-nums leading-none tracking-[-0.03em]">
                   {formatPrice(subtotal)}
                 </span>
               </div>
-              <p className="text-[13px] text-white/35 mt-1.5">Delivery calculated at checkout</p>
+              <p className="text-[13px] text-white/55 mt-1.5">Delivery calculated at checkout</p>
 
               <Link href="/checkout" onClick={closeDrawer} className="btn-beam w-full mt-5 group">
                 Checkout
@@ -181,7 +182,7 @@ export default function CartDrawer() {
               <Link
                 href="/cart"
                 onClick={closeDrawer}
-                className="block text-center mt-3 text-[14px] font-medium text-white/45 hover:text-white transition-colors"
+                className="block text-center mt-3 text-[14px] font-medium text-white/55 hover:text-white transition-colors"
               >
                 View full bag
               </Link>

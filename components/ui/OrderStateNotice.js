@@ -46,11 +46,11 @@ export default function OrderStateNotice({ status, label, size = "md", className
   const sm = size === "sm";
   return (
     <div
-      className={`inline-flex items-center gap-2 ${sm ? "px-3 py-1.5" : "px-3 py-2"} ${state.bg} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full ${sm ? "px-3 py-1.5" : "px-3.5 py-2"} ${state.bg} ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${state.dot}`} />
       <span
-        className={`${sm ? "text-[10px]" : "text-[11px]"} uppercase tracking-[2px] ${state.text} ${sm ? "" : "font-medium"}`}
+        className={`${sm ? "text-[12px]" : "text-[13px]"} font-medium ${state.text}`}
       >
         {label || state.label}
       </span>

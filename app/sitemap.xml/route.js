@@ -61,6 +61,7 @@ export async function GET() {
     })),
     { path: "/about", changeFrequency: "yearly", priority: 0.3 },
     { path: "/returns", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/shipping", changeFrequency: "yearly", priority: 0.3 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
   ];

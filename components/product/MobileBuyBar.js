@@ -53,7 +53,7 @@ export default function MobileBuyBar({ product, bag, selectedVariant, label, pri
   const text = soldOut
     ? "Sold out"
     : !selectedVariant
-    ? "Choose size"
+    ? "Select a size"
     : bag.isAvailable
     ? "Add to bag"
     : "Out of stock";
@@ -73,7 +73,7 @@ export default function MobileBuyBar({ product, bag, selectedVariant, label, pri
           </p>
           <p className="flex items-baseline gap-2">
             <span
-              className={`text-[19px] font-bold leading-tight tracking-[-0.03em] tabular-nums ${reduced ? "text-signal" : "text-ink"}`}
+              className={`text-[19px] font-semibold leading-tight tracking-[-0.03em] tabular-nums text-ink`}
             >
               {price.from ? `From ${formatPrice(price.now)}` : formatPrice(price.now)}
             </span>

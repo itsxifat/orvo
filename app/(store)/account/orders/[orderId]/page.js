@@ -52,7 +52,7 @@ function StatusTracker({ status, label }) {
         {stepLabels.map((stepLabel, i) => (
           <span
             key={stepLabel}
-            className={`text-[10px] uppercase tracking-[1.5px] ${
+            className={`text-[12px] font-medium ${
               i === current
                 ? "text-signal font-semibold"
                 : i < current
@@ -87,10 +87,10 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="bg-white p-6 sm:p-8">
+      <div className="card-quiet p-6 sm:p-8">
         <Link
           href="/account/orders"
-          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[-0.005em] text-smoke hover:text-ink transition-colors mb-6"
+          className="inline-flex items-center gap-2 text-[14px] text-smoke hover:text-ink transition-colors mb-6"
         >
           <ArrowLeft size={13} strokeWidth={1.5} />
           All Orders
@@ -98,7 +98,7 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[2.5px] text-smoke mb-1">Order Number</p>
+            <p className="text-[13px] font-medium text-smoke mb-1">Order number</p>
             <h1 className="text-xl font-semibold text-ink tracking-wide">{order.orderNumber}</h1>
             <p className="text-[12px] text-smoke mt-1">
               Placed on{" "}
@@ -118,7 +118,7 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
 
         {/* Status tracker */}
         <div className="mt-8 pt-6 border-t border-stone-100">
-          <p className="text-[10px] uppercase tracking-[2.5px] text-smoke mb-5">Order Status</p>
+          <p className="text-[13px] font-medium text-smoke mb-5">Order status</p>
           <StatusTracker status={order.orderStatus} label={order.statusLabel?.en} />
           {order.tracking?.trackingCode && (
             <p className="text-[12px] text-smoke mt-5 flex items-center gap-2">
@@ -134,10 +134,10 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
       )}
 
       {/* Items */}
-      <div className="bg-white p-6 sm:p-8">
+      <div className="card-quiet p-6 sm:p-8">
         <div className="flex items-center gap-2.5 mb-6 pb-5 border-b border-stone-100">
           <Package size={14} strokeWidth={1.5} className="text-smoke" />
-          <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">
+          <span className="text-[18px] font-semibold text-ink">
             Items · {order.itemCount}
           </span>
         </div>
@@ -204,10 +204,10 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
 
       {/* Shipping + Payment */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-white p-6 sm:p-8">
+        <div className="card-quiet p-6 sm:p-8">
           <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-stone-100">
             <MapPin size={14} strokeWidth={1.5} className="text-smoke" />
-            <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">Shipping Address</span>
+            <span className="text-[18px] font-semibold text-ink">Shipping address</span>
           </div>
           <div className="space-y-1.5">
             <p className="font-medium text-ink text-[13px]">{order.shippingAddress.name}</p>
@@ -219,18 +219,18 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
           </div>
         </div>
 
-        <div className="bg-white p-6 sm:p-8">
+        <div className="card-quiet p-6 sm:p-8">
           <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-stone-100">
             <CreditCard size={14} strokeWidth={1.5} className="text-smoke" />
-            <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">Payment</span>
+            <span className="text-[18px] font-semibold text-ink">Payment</span>
           </div>
           <div className="space-y-3">
             <div>
-              <p className="text-[10px] uppercase tracking-[-0.005em] text-smoke mb-1">Method</p>
+              <p className="text-[13px] font-medium text-smoke mb-1">Method</p>
               <p className="text-[13px] text-ink font-medium">{paymentLabel}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[2px] text-smoke mb-1">Status</p>
+              <p className="text-[13px] font-medium text-smoke mb-1">Status</p>
               <Badge variant={order.paymentStatus}>{PAYMENT_WORDS[order.paymentState] || order.paymentStatus}</Badge>
             </div>
           </div>

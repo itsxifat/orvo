@@ -298,7 +298,7 @@ export default function ImageViewer({ images, index, name, onIndexChange, onClos
   const iconButton =
     "flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 disabled:opacity-30 disabled:hover:bg-transparent";
   const sideButton =
-    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-smoke/20 bg-white/90 text-ink shadow-sm backdrop-blur transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 md:flex";
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-haze-dark bg-white/90 text-ink shadow-sm backdrop-blur transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 md:flex";
 
   return createPortal(
     <div

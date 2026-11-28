@@ -62,7 +62,7 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <AlertCircle size={32} className="text-red-600" />
               </div>
-              <h1 className="text-2xl font-bold text-ink mb-2">
+              <h1 className="text-[32px] font-semibold tracking-[-0.02em] text-ink mb-2">
                 {returned === "cancelled" || returned === "refused" ? "Payment not completed" : "Order cancelled"}
               </h1>
               <p className="text-smoke">
@@ -73,11 +73,11 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
             </>
           ) : (
             <>
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-green-600" />
+              <div className="w-16 h-16 bg-beam rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle size={30} strokeWidth={1.75} className="text-ink" />
               </div>
-              <h1 className="text-2xl font-bold text-ink mb-2">
-                {online && paid ? "Payment received — thank you!" : "Order Placed Successfully!"}
+              <h1 className="text-[32px] font-semibold tracking-[-0.02em] text-ink mb-2">
+                {online && paid ? "Payment received" : "Order placed"}
               </h1>
               <p className="text-smoke">Thank you for your order. We&apos;ll prepare it shortly.</p>
             </>
@@ -90,11 +90,11 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
         )}
 
         {/* Order info card */}
-        <div className="bg-white border border-smoke/20 p-6 mb-6">
+        <div className="card-quiet p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-xs text-smoke uppercase tracking-wider">Order Number</p>
-              <p className="text-lg font-bold text-ink" data-testid="order-number">{order.orderNumber}</p>
+              <p className="text-[13px] text-smoke">Order number</p>
+              <p className="text-lg font-semibold text-ink" data-testid="order-number">{order.orderNumber}</p>
             </div>
             <Badge variant={order.paymentMethod === "cod" ? "pending" : paid ? "paid" : "pending"}>
               {order.paymentMethod === "cod" ? "COD" : paid ? "PAID" : "PAYMENT PENDING"}
@@ -121,7 +121,7 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
                 <div key={i} className="flex items-center flex-1">
                   <div className={`flex flex-col items-center flex-1 ${step.active ? "text-signal" : "text-smoke/40"}`}>
                     <step.icon size={20} />
-                    <span className="text-[10px] mt-1 text-center">{step.label}</span>
+                    <span className="text-[12px] mt-1 text-center">{step.label}</span>
                   </div>
                   {i < 3 && <div className={`h-px flex-1 mx-1 ${step.active ? "bg-signal" : "bg-smoke/20"}`} />}
                 </div>
@@ -137,8 +137,8 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
           )}
 
           {/* Shipping address */}
-          <div className="border-t border-smoke/20 pt-4">
-            <p className="text-xs text-smoke uppercase tracking-wider mb-2">Shipping To</p>
+          <div className="border-t border-haze-dark pt-4">
+            <p className="text-[13px] text-smoke mb-2">Shipping to</p>
             <p className="text-sm text-ink font-medium">{order.shippingAddress.name}</p>
             <p className="text-sm text-ink/70">
               {[order.shippingAddress.street, order.shippingAddress.city, order.shippingAddress.state].filter(Boolean).join(", ")}
@@ -148,8 +148,8 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
         </div>
 
         {/* Items */}
-        <div className="bg-white border border-smoke/20 p-6 mb-6">
-          <h3 className="text-sm font-semibold text-ink uppercase tracking-wider mb-4">Items Ordered</h3>
+        <div className="card-quiet p-6 mb-6">
+          <h3 className="text-[16px] font-semibold text-ink mb-4">Items ordered</h3>
           <div className="space-y-3">
             {order.items.map((item, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
@@ -162,7 +162,7 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
               </div>
             ))}
           </div>
-          <div className="border-t border-smoke/20 mt-4 pt-4 space-y-1 text-sm">
+          <div className="border-t border-haze-dark mt-4 pt-4 space-y-1 text-sm">
             <div className="flex justify-between text-smoke">
               <span>Subtotal</span>
               <span>{formatPrice(order.subtotal)}</span>
@@ -177,7 +177,7 @@ export default async function OrderConfirmationPage({ params: paramsPromise, sea
               <span>Shipping</span>
               <span>{order.shippingFee === 0 ? "Free" : formatPrice(order.shippingFee)}</span>
             </div>
-            <div className="flex justify-between font-bold text-ink pt-1">
+            <div className="flex justify-between font-semibold text-ink pt-1">
               <span>Total</span>
               <span data-testid="order-total">{formatPrice(order.totalAmount)}</span>
             </div>

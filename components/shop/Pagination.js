@@ -56,7 +56,7 @@ export default function Pagination({ page, totalPages }) {
             <span
               key={p}
               aria-current="page"
-              className={`${round} bg-ink text-[14.5px] font-semibold tabular-nums text-paper-pure`}
+              className={`${round} bg-ink text-[15px] font-semibold tabular-nums text-paper-pure`}
             >
               {p}
             </span>
@@ -65,7 +65,7 @@ export default function Pagination({ page, totalPages }) {
               key={p}
               href={hrefFor(p)}
               aria-label={`Page ${p}`}
-              className={`${round} text-[14.5px] font-semibold tabular-nums text-smoke hover:bg-haze hover:text-ink`}
+              className={`${round} text-[15px] font-semibold tabular-nums text-smoke hover:bg-haze hover:text-ink`}
             >
               {p}
             </Link>

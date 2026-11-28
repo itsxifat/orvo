@@ -33,16 +33,6 @@ export default function AuthBackdrop({ tone = "light", className }) {
 
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      {/* One light source, bleeding in off-canvas so only its soft shoulder
-          lands. A second wash in the opposite corner reads as a gradient
-          backdrop; one reads as a room the cloth is lying in. */}
-      <div
-        className={cn(
-          "absolute -top-52 -left-44 w-[660px] h-[660px] rounded-full blur-[140px]",
-          dark ? "bg-beam/[0.09]" : "bg-beam/[0.22]"
-        )}
-      />
-
       {/* The cloth */}
       <div
         className="absolute inset-0"

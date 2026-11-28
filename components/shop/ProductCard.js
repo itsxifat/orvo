@@ -36,7 +36,6 @@ export default function ProductCard({ product, priority = false, sizes }) {
   const compareAt = product.compareAt > minPrice ? product.compareAt : null;
   const discount = compareAt ? product.discount || 0 : 0;
   const hasPriceRange = product.minPrice !== product.maxPrice;
-  const reduced = !!compareAt || !!flash;
 
   const mainImage = product.images?.[0] || PLACEHOLDER_IMAGE;
   const hoverImage = product.images?.[1];
@@ -114,17 +113,17 @@ export default function ProductCard({ product, priority = false, sizes }) {
               to its own line and the name gets the full width and two lines of
               it; from `sm` there is room for them to share a row again. */}
           <div className="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-            <h3 className="line-clamp-2 text-[14px] font-semibold leading-snug tracking-[-0.015em] text-ink sm:line-clamp-1 sm:text-[15.5px]">
+            <h3 className="line-clamp-2 text-[14px] font-semibold leading-snug text-ink sm:line-clamp-1 sm:text-[16px]">
               {product.name}
             </h3>
             <p className="flex flex-wrap items-baseline gap-x-2 sm:shrink-0 sm:flex-col sm:items-end sm:gap-0">
               <span
                 data-testid="price-now"
-                className={`whitespace-nowrap text-[14px] font-semibold tabular-nums sm:text-[15.5px] ${reduced ? "text-signal" : "text-ink"}`}
+                className={`whitespace-nowrap text-[14px] font-semibold tabular-nums sm:text-[16px] text-ink`}
               >
                 {hasPriceRange ? `${formatPrice(minPrice)}+` : formatPrice(minPrice)}
               </span>
-              {compareAt && <WasPrice amount={compareAt} className="whitespace-nowrap text-[12px] sm:text-[12.5px]" />}
+              {compareAt && <WasPrice amount={compareAt} className="whitespace-nowrap text-[12px] sm:text-[13px]" />}
             </p>
           </div>
 

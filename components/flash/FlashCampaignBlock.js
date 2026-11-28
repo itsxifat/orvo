@@ -42,7 +42,7 @@ export default function FlashCampaignBlock({ sale, maxRows = 2 }) {
           </span>
           <h2
             id={`${sale.slug}-title`}
-            className="mt-3 text-[clamp(1.75rem,6.4vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.035em] text-ink [overflow-wrap:anywhere]"
+            className="mt-3 text-[clamp(1.75rem,6.4vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink [overflow-wrap:anywhere]"
           >
             {sale.title}
           </h2>
@@ -54,7 +54,7 @@ export default function FlashCampaignBlock({ sale, maxRows = 2 }) {
             <p className="text-[14px] font-medium text-smoke">This sale has ended</p>
           ) : sale.endsAt ? (
             <>
-              <p className="mb-2.5 text-[12.5px] text-smoke">Ends in</p>
+              <p className="mb-2.5 text-[13px] text-smoke">Ends in</p>
               <CountdownBoxes target={sale.endsAt} onDone={() => setEnded(true)} />
             </>
           ) : (

@@ -10,7 +10,12 @@ export default function FeaturedProducts({ products = [] }) {
     <section className="container-custom py-12 md:py-20">
       <SectionHead title="The edit" href="/shop" />
 
-      <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+      <div
+        className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 ${
+          // Three products fill three columns instead of leaving a fourth empty.
+          products.length === 3 ? "" : "xl:grid-cols-4"
+        }`}
+      >
         {products.map((product, i) => (
           // Cards arrive a row at a time, not one by one down a long column —
           // the stagger follows the eye across the row and then stops.

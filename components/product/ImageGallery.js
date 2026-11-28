@@ -342,7 +342,7 @@ export default function ImageGallery({ images = [], name }) {
               aria-label={`View image ${i + 1}`}
               aria-current={activeIndex === i}
               className={[
-                "relative h-[72px] w-[58px] shrink-0 overflow-hidden rounded-2xl bg-haze transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink md:h-[95px] md:w-[76px]",
+                "relative h-[72px] w-[58px] shrink-0 overflow-hidden rounded-2xl bg-haze transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink md:h-[95px] md:w-[76px]",
                 activeIndex === i
                   ? "ring-2 ring-ink ring-offset-2 ring-offset-paper"
                   : "opacity-55 hover:opacity-100",
@@ -406,7 +406,7 @@ export default function ImageGallery({ images = [], name }) {
           )}
 
           {displayImages.length > 1 && (
-            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-paper-pure/90 px-3 py-1 text-[12.5px] font-semibold tabular-nums text-ink shadow-soft backdrop-blur">
+            <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-paper-pure/90 px-3 py-1 text-[13px] font-semibold tabular-nums text-ink shadow-soft backdrop-blur">
               {activeIndex + 1} / {displayImages.length}
             </span>
           )}
@@ -477,7 +477,7 @@ export default function ImageGallery({ images = [], name }) {
                 >
                   <Minus size={16} strokeWidth={2.1} />
                 </button>
-                <span className="w-[46px] text-center text-[12.5px] font-semibold tabular-nums text-paper/70">
+                <span className="w-[46px] text-center text-[13px] font-semibold tabular-nums text-paper/70">
                   {Math.round(zoom * 100)}%
                 </span>
                 <button
@@ -605,7 +605,7 @@ export default function ImageGallery({ images = [], name }) {
               </div>
             </div>
           ) : (
-            <p className="absolute inset-x-0 bottom-6 z-20 text-center text-[12.5px] text-paper/45">
+            <p className="absolute inset-x-0 bottom-6 z-20 text-center text-[13px] text-paper/45">
               Double click to zoom · Esc to close
             </p>
           )}

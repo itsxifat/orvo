@@ -25,7 +25,6 @@ export default function FlashSaleSection({ sales = [] }) {
   return (
     <section className="container-custom py-8 md:py-12" aria-labelledby="flash-sale-title">
       <div className="relative overflow-hidden rounded-4xl bg-ink p-5 text-paper-pure sm:p-10 md:rounded-5xl lg:p-12">
-        <div aria-hidden className="absolute -top-20 left-1/3 h-[420px] w-[420px] rounded-full bg-signal/20 blur-3xl" />
 
         {/* On a phone the clock is the headline act, so it sits on the badge
             row where it is read first. On a wide screen there is room for it to
@@ -45,12 +44,12 @@ export default function FlashSaleSection({ sales = [] }) {
             </div>
             <h2
               id="flash-sale-title"
-              className="mt-3.5 break-words text-[clamp(1.75rem,6.4vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.035em] sm:mt-4"
+              className="mt-3.5 break-words text-[clamp(1.75rem,6.4vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] sm:mt-4"
             >
               {sale.title || "Flash sale"}
             </h2>
             {sale.subtitle && (
-              <p className="mt-2 max-w-[52ch] break-words text-[14.5px] leading-relaxed text-white/50 sm:mt-2.5 sm:text-[15px]">
+              <p className="mt-2 max-w-[52ch] break-words text-[15px] leading-relaxed text-white/50 sm:mt-2.5 sm:text-[15px]">
                 {sale.subtitle}
               </p>
             )}
@@ -59,7 +58,7 @@ export default function FlashSaleSection({ sales = [] }) {
           <div className="shrink-0">
             {sale.endsAt ? (
               <>
-                <p className="mb-2.5 text-[12.5px] text-white/40">Ends in</p>
+                <p className="mb-2.5 text-[13px] text-white/55">Ends in</p>
                 <CountdownBoxes key={sale._id} target={sale.endsAt} tone="light" onDone={() => markEnded(sale._id)} />
               </>
             ) : (
@@ -81,7 +80,7 @@ export default function FlashSaleSection({ sales = [] }) {
                   type="button"
                   onClick={() => setActiveId(s._id)}
                   className={cn(
-                    "press min-h-10 max-w-xs shrink-0 truncate rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors duration-fast ease-swift",
+                    "press min-h-10 max-w-xs shrink-0 truncate rounded-full px-4 py-2 text-[14px] font-semibold transition-colors duration-fast ease-swift",
                     on ? "bg-beam text-ink" : "bg-white/10 text-white/70 hover:bg-white/15 hover:text-white"
                   )}
                 >

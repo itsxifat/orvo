@@ -71,32 +71,34 @@ html[data-strip="off"] {
     color: #0F0F11;
     font-family: var(--font-saira), system-ui, "Segoe UI", Arial, sans-serif;
     font-weight: 400;
-    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
   }
 
-  body::-webkit-scrollbar {
-    display: none;
+  /* The page keeps its native scrollbar, so a mouse user can see where they
+     are on a long page. Inner scrollers (rails, drawers, tab rows) stay clean. */
+  html {
+    scrollbar-gutter: stable;
   }
 
   * {
     box-sizing: border-box;
+  }
+
+  *:not(html):not(body) {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
 
-  *::-webkit-scrollbar {
+  *:not(html):not(body)::-webkit-scrollbar {
     display: none;
   }
 
-  /* Headlines lean on weight and tight tracking, not on caps. */
+  /* Headlines lean on size and a little tracking, not on caps or heavy weight. */
   h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.06;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   a {
@@ -146,19 +148,18 @@ html[data-strip="off"] {
      that actually change are transitioned; the press is separate and fast. */
   .btn-base {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
-           text-[14px] font-semibold tracking-[-0.01em];
+           text-[14px] font-semibold;
     transition:
       background-color var(--dur) var(--ease-out),
       border-color var(--dur) var(--ease-out),
       color var(--dur) var(--ease-out),
       box-shadow var(--dur) var(--ease-out),
-      transform var(--dur) var(--ease-spring);
+      transform var(--dur) var(--ease-out);
   }
 
-  /* Down is instant, release springs back. Touching a control should feel like
-     pressing something physical, not like starting an animation. */
+  /* Down is instant, release settles back without overshoot. */
   .btn-base:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
     transition-duration: 80ms;
     transition-timing-function: var(--ease-out);
   }
@@ -170,7 +171,7 @@ html[data-strip="off"] {
 
   /* The signature call to action: yellow with black type. */
   .btn-beam {
-    @apply btn-base bg-beam text-ink hover:bg-beam-dark shadow-beam;
+    @apply btn-base bg-beam text-ink hover:bg-beam-dark;
   }
 
   .btn-outline {
@@ -194,27 +195,27 @@ html[data-strip="off"] {
 
   /* ── Type scale ────────────────────────────────────────────────────────── */
   .section-title {
-    @apply text-[2.1rem] md:text-[2.9rem] font-bold leading-[1.02]
-           tracking-[-0.035em] text-ink;
+    @apply text-[2.1rem] md:text-[2.9rem] font-semibold leading-[1.02]
+           tracking-[-0.03em] text-ink;
   }
 
   .section-subtitle {
-    @apply text-[13px] font-medium tracking-[-0.005em] text-smoke;
+    @apply text-[13px] font-medium text-smoke;
   }
 
   /* Small pill label used above a section title. */
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full bg-haze px-3 py-1.5
-           text-[12px] font-semibold text-smoke-dark tracking-[-0.005em];
+           text-[12px] font-semibold text-smoke-dark;
   }
 
   .eyebrow-beam {
     @apply inline-flex items-center gap-2 rounded-full bg-beam-soft px-3 py-1.5
-           text-[12px] font-semibold text-ink tracking-[-0.005em];
+           text-[12px] font-semibold text-ink;
   }
 
   .index-mark {
-    @apply text-[13px] font-semibold tabular-nums text-smoke tracking-[-0.005em];
+    @apply text-[13px] font-semibold tabular-nums text-smoke;
   }
 
   /* ── Surfaces ──────────────────────────────────────────────────────────── */
@@ -233,14 +234,14 @@ html[data-strip="off"] {
   /* ── Forms ─────────────────────────────────────────────────────────────── */
   .input-base {
     @apply w-full rounded-2xl border border-haze-dark bg-paper-pure px-5 py-3.5
-           text-[15px] text-ink placeholder-smoke-light
+           text-[15px] text-ink placeholder-smoke
            transition-colors duration-200
            focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10;
   }
 
   .input-dark {
     @apply w-full rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3.5
-           text-[15px] text-paper-pure placeholder-white/30
+           text-[15px] text-paper-pure placeholder-white/50
            transition-colors duration-200
            focus:outline-none focus:border-beam focus:ring-2 focus:ring-beam/20;
   }
@@ -248,15 +249,21 @@ html[data-strip="off"] {
   /* ── Badges ────────────────────────────────────────────────────────────── */
   .badge-base {
     @apply inline-flex items-center rounded-full px-3 py-1
-           text-[11.5px] font-semibold tracking-[-0.005em];
+           text-[12px] font-semibold;
   }
 
   .badge-sale {
     @apply badge-base bg-signal text-white;
   }
 
+  /* "New" carries the wordmark's yellow dot, the one mark Orvo uses for new. */
   .badge-new {
-    @apply badge-base bg-beam text-ink;
+    @apply badge-base gap-1.5 bg-paper-pure text-ink;
+  }
+
+  .badge-new::before {
+    content: "";
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-beam;
   }
 
   .badge-out {
@@ -276,11 +283,11 @@ html[data-strip="off"] {
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out),
-      transform var(--dur) var(--ease-spring);
+      transform var(--dur) var(--ease-out);
   }
 
   .chip:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
     transition-duration: 80ms;
   }
 
@@ -362,6 +369,7 @@ html[data-strip="off"] {
      there is more. */
   .rail {
     display: flex;
+    scrollbar-width: none;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -406,11 +414,11 @@ html[data-strip="off"] {
 
   /* Anything that should feel pressable but is not a .btn-base. */
   .press {
-    transition: transform var(--dur) var(--ease-spring);
+    transition: transform var(--dur) var(--ease-out);
   }
 
   .press:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
     transition-duration: 80ms;
     transition-timing-function: var(--ease-out);
   }
@@ -448,25 +456,3 @@ html[data-strip="off"] {
     }
   }
 }
-
-/* Swiper — soft pills */
-.swiper-pagination-bullet {
-  background-color: #0F0F11 !important;
-  opacity: 0.18;
-  border-radius: 999px !important;
-  width: 8px !important;
-  height: 8px !important;
-  transition: opacity 0.2s, width 0.25s, background-color 0.2s;
-}
-
-.swiper-pagination-bullet-active {
-  background-color: #FFC93C !important;
-  opacity: 1;
-  width: 26px !important;
-}
-
-.swiper-button-prev,
-.swiper-button-next {
-  display: none !important;
-}
-

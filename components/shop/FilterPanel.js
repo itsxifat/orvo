@@ -192,7 +192,7 @@ export default function FilterPanel({ open, onClose, categories = [] }) {
         }`}
       >
         <div className="flex items-center justify-between px-6 h-[70px] shrink-0">
-          <p className="text-[20px] font-bold text-ink tracking-[-0.03em]">Filters</p>
+          <p className="text-[20px] font-semibold text-ink tracking-[-0.03em]">Filters</p>
           <button
             type="button"
             onClick={onClose}

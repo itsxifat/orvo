@@ -45,9 +45,13 @@ async function getHomeData() {
   const featured = flattenCategories(tree).filter((c) => c.featured);
   const categories = (featured.length ? featured : top).slice(0, 3);
 
+  // "New in" shows what "The edit" above it does not — the same three
+  // products twice on one short page read as a filler row.
+  const shown = new Set(products.featuredProducts.map((p) => p._id));
+
   return {
     featuredProducts: products.featuredProducts,
-    newArrivals: products.newArrivals,
+    newArrivals: products.newArrivals.filter((p) => !shown.has(p._id)),
     categories,
     // The ERP's hero slides (Website → Hero), already in the banners' shape:
     // { _id, imageDesktop, imageMobile, href, alt } (lib/storefront.js).
@@ -61,6 +65,7 @@ async function getHomeData() {
 
 export default async function HomePage() {
   const { featuredProducts, newArrivals, categories, heroBanners, promoBanner, testimonials, flashSales, site } = await getHomeData();
+  const name = site?.siteInfo?.siteName || DEFAULT_SITE_NAME;
 
   return (
     <>
@@ -73,7 +78,7 @@ export default async function HomePage() {
         <Suspense fallback={null}>
           <CustomUrlExperience />
         </Suspense>
-        <HeroBanners banners={heroBanners} />
+        <HeroBanners banners={heroBanners} title={`${name} — considered, everyday clothing`} />
         <FlashSaleSection sales={flashSales} />
         <CategoryGrid categories={categories} />
         <FeaturedProducts products={featuredProducts} />

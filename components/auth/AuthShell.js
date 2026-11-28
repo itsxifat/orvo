@@ -43,7 +43,7 @@ export default function AuthShell({ aside, children, wide = false }) {
           {aside && (
             <Link
               href={aside.href}
-              className="rounded-full bg-ink text-paper-pure px-5 py-2.5 text-[14px] font-semibold hover:bg-ink-soft active:scale-[0.98] transition-all duration-200"
+              className="rounded-full bg-ink text-paper-pure px-5 py-2.5 text-[14px] font-semibold hover:bg-ink-soft active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200"
             >
               {aside.label}
             </Link>

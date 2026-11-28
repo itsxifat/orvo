@@ -68,16 +68,9 @@ function EmptyHero() {
   return (
     <section className="container-custom pb-4 pt-2 md:pt-4">
       <div className="relative flex aspect-[4/5] items-center overflow-hidden rounded-4xl bg-ink text-paper-pure sm:aspect-[16/10] md:aspect-[12/5] md:rounded-5xl">
-        <div aria-hidden className="absolute -left-24 -top-32 h-[520px] w-[520px] animate-float rounded-full bg-beam/20 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-40 right-0 h-[460px] w-[460px] rounded-full bg-signal/15 blur-3xl" />
-
         <div className="relative max-w-[640px] px-6 sm:px-12 lg:px-16">
-          <span className="inline-flex animate-reveal items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold ring-1 ring-white/15 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-beam" />
-            New season
-          </span>
           <h1
-            className="mt-5 animate-reveal text-[clamp(2.1rem,7vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] sm:mt-6"
+            className="animate-reveal text-[clamp(2.1rem,7vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             style={{ animationDelay: "70ms" }}
           >
             Considered clothing,{" "}
@@ -231,7 +224,7 @@ function MobileHero({ banners, className }) {
               className="group/dot flex h-6 items-center px-0.5"
             >
               <span
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-base ease-swift ${
+                className={`h-1.5 rounded-full transition-colors duration-base ease-swift ${
                   active === i ? "w-6 bg-ink" : "w-1.5 bg-ink/20"
                 }`}
               />
@@ -243,7 +236,7 @@ function MobileHero({ banners, className }) {
   );
 }
 
-export default function HeroBanners({ banners = [] }) {
+export default function HeroBanners({ banners = [], title = "" }) {
   // Only banners that actually have artwork, capped at the three the grid
   // is built for.
   const live = banners.filter((b) => b?.imageDesktop || b?.imageMobile).slice(0, 3);
@@ -254,6 +247,9 @@ export default function HeroBanners({ banners = [] }) {
 
   return (
     <section className="container-custom pb-4 pt-2 md:pt-4">
+      {/* The banners are pictures, so the page's headline is given to readers
+          and search engines here. */}
+      {title && <h1 className="sr-only">{title}</h1>}
       <MobileHero banners={live} className={layout.mobileOnly} />
 
       <div className={`${layout.desktopGrid} gap-4`}>

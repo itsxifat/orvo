@@ -48,14 +48,14 @@ const TONES = {
   // On the paper ground.
   dark: { cell: "bg-paper-pure shadow-soft", digit: "text-ink", label: "text-smoke" },
   // On the ink band and on photos.
-  light: { cell: "bg-white/10 ring-1 ring-white/10 backdrop-blur-sm", digit: "text-paper-pure", label: "text-white/45" },
+  light: { cell: "bg-white/10 ring-1 ring-white/10 backdrop-blur-sm", digit: "text-paper-pure", label: "text-white/55" },
   // The yellow beam, for a clock that has to be seen first.
   accent: { cell: "bg-beam", digit: "text-ink", label: "text-ink/60" },
 };
 
 const SIZES = {
-  sm: { cell: "w-[46px] rounded-xl py-1.5", digit: "text-[16px]", label: "mt-0.5 text-[10px]", gap: "gap-1.5" },
-  md: { cell: "w-[54px] rounded-xl py-2 sm:w-[62px] sm:rounded-2xl sm:py-2.5", digit: "text-[19px] sm:text-[22px]", label: "mt-1 text-[10.5px] sm:mt-1.5 sm:text-[11px]", gap: "gap-1.5 sm:gap-2" },
+  sm: { cell: "w-[46px] rounded-xl py-1.5", digit: "text-[16px]", label: "mt-0.5 text-[11px]", gap: "gap-1.5" },
+  md: { cell: "w-[54px] rounded-xl py-2 sm:w-[62px] sm:rounded-2xl sm:py-2.5", digit: "text-[19px] sm:text-[22px]", label: "mt-1 text-[11px] sm:mt-1.5 sm:text-[11px]", gap: "gap-1.5 sm:gap-2" },
   lg: { cell: "w-[60px] rounded-2xl py-2.5 sm:w-[76px] sm:py-3", digit: "text-[22px] sm:text-[30px]", label: "mt-1 text-[11px] sm:mt-1.5 sm:text-[12px]", gap: "gap-2 sm:gap-2.5" },
 };
 
@@ -79,7 +79,7 @@ export function CountdownBoxes({ target, tone = "dark", size = "md", onDone, cla
     <div className={cn("flex min-w-0 max-w-full", z.gap, className)} role="timer" aria-live="off">
       {parts.map(([value, label]) => (
         <div key={label} className={cn("text-center", z.cell, t.cell)}>
-          <p className={cn("font-bold leading-none tracking-[-0.03em] tabular-nums", z.digit, t.digit)}>{pad(value)}</p>
+          <p className={cn("font-semibold leading-none tracking-[-0.03em] tabular-nums", z.digit, t.digit)}>{pad(value)}</p>
           <p className={cn(z.label, t.label)}>{label}</p>
         </div>
       ))}

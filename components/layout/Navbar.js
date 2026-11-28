@@ -27,7 +27,7 @@ import TopStrip from "@/components/layout/TopStrip";
 
 function NavLink({ item, isOpen, onOpen, onClose }) {
   const hasChildren = item.children?.length > 0;
-  const className = `flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-fast ease-swift ${
+  const className = `flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-fast ease-swift ${
     item.highlighted
       ? "text-signal hover:bg-signal-soft"
       : isOpen
@@ -314,7 +314,7 @@ function SearchOverlay({ open, onClose, shortcuts }) {
               placeholder="Search for a piece…"
               aria-label="Search products"
               enterKeyHint="search"
-              className="flex-1 min-w-0 bg-transparent text-[20px] md:text-[26px] font-medium tracking-[-0.02em] text-ink placeholder-smoke-light focus:outline-none py-1 [&::-webkit-search-cancel-button]:hidden"
+              className="flex-1 min-w-0 bg-transparent text-[20px] md:text-[26px] font-medium tracking-[-0.02em] text-ink placeholder-smoke focus:outline-none py-1 [&::-webkit-search-cancel-button]:hidden"
             />
             <button
               type="button"
@@ -369,11 +369,11 @@ function SearchOverlay({ open, onClose, shortcuts }) {
                           />
                         )}
                       </div>
-                      <p className="flex-1 min-w-0 text-[15.5px] font-medium text-ink truncate">
+                      <p className="flex-1 min-w-0 text-[16px] font-medium text-ink truncate">
                         {product.name}
                       </p>
                       <span className="flex shrink-0 flex-col items-end leading-tight sm:flex-row sm:items-baseline sm:gap-2">
-                        <span className={`text-[15px] font-semibold tabular-nums ${product.compareAt ? "text-signal" : "text-ink"}`}>
+                        <span className="text-[15px] font-semibold tabular-nums text-ink">
                           {formatPrice(product.price)}
                         </span>
                         <WasPrice amount={product.compareAt} className="text-[13px] text-smoke" />
@@ -576,7 +576,7 @@ export default function Navbar() {
                                 key={href}
                                 href={href}
                                 onClick={() => setAccountOpen(false)}
-                                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-[14.5px] text-ink hover:bg-haze transition-colors"
+                                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] text-ink hover:bg-haze transition-colors"
                               >
                                 <Icon size={17} strokeWidth={2} className="text-smoke" /> {label}
                               </Link>
@@ -584,7 +584,7 @@ export default function Navbar() {
                             <button
                               type="button"
                               onClick={() => { signOut({ callbackUrl: "/" }); setAccountOpen(false); }}
-                              className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-[14.5px] text-smoke hover:bg-haze hover:text-ink transition-colors"
+                              className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-[15px] text-smoke hover:bg-haze hover:text-ink transition-colors"
                             >
                               <LogOut size={17} strokeWidth={2} /> Sign out
                             </button>
@@ -661,8 +661,8 @@ export default function Navbar() {
         aria-label="Menu"
         aria-hidden={!mobileOpen}
         inert={mobileOpen ? undefined : ""}
-        className={`fixed inset-y-3 right-3 z-[70] flex w-[88%] max-w-[380px] flex-col overflow-hidden rounded-4xl bg-paper-pure shadow-pop transition-transform duration-slow ease-soft lg:hidden ${
-          mobileOpen ? "translate-x-0" : "translate-x-[calc(100%+1rem)]"
+        className={`fixed inset-y-3 right-3 z-[70] flex w-[88%] max-w-[380px] flex-col overflow-hidden rounded-4xl bg-paper-pure shadow-pop transition-[transform,visibility] duration-slow ease-soft lg:hidden ${
+          mobileOpen ? "translate-x-0" : "invisible translate-x-[calc(100%+4rem)]"
         }`}
       >
         <div className="flex items-center justify-between px-5 h-16 shrink-0">

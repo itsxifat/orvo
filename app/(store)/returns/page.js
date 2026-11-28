@@ -30,12 +30,12 @@ const AT_A_GLANCE = [
 export default async function ReturnsPage() {
   const { phone, email } = await getSiteInfo();
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
       <div className="bg-paper border-b border-smoke/15 py-14">
         <div className="container-custom">
-          <p className="text-smoke text-[10px] uppercase tracking-[-0.005em] mb-3">Policy</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Returns &amp; Exchanges</h1>
+          <p className="text-smoke text-[13px] font-medium mb-3">Policy</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Returns &amp; exchanges</h1>
           <p className="text-smoke text-sm">Last updated: {LAST_UPDATED}</p>
         </div>
       </div>
@@ -51,8 +51,8 @@ export default async function ReturnsPage() {
                   <Icon size={18} strokeWidth={2.2} className="text-ink" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[17px] font-bold tracking-[-0.02em] text-ink">{title}</span>
-                  <span className="mt-0.5 block text-[13.5px] leading-snug text-smoke">{note}</span>
+                  <span className="block text-[17px] font-semibold tracking-[-0.02em] text-ink">{title}</span>
+                  <span className="mt-0.5 block text-[14px] leading-snug text-smoke">{note}</span>
                 </span>
               </li>
             ))}
@@ -101,17 +101,16 @@ export default async function ReturnsPage() {
             </LegalSection>
 
             <p className="text-[14px] leading-relaxed text-ink/70">
-              These rules are part of our <Link href="/terms#returns" className="text-signal hover:underline">Terms &amp; Conditions</Link>.
+              These rules are part of our <Link href="/terms#returns" className="text-signal hover:underline">Terms &amp; conditions</Link>.
             </p>
           </div>
 
           {/* Contact */}
           <div className="card-dark relative mt-12 overflow-hidden p-7 md:p-9">
-            <div aria-hidden className="absolute -right-16 -top-20 h-[260px] w-[260px] rounded-full bg-beam/20 blur-3xl" />
             <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="text-[22px] font-bold tracking-[-0.025em]">Need to send something back?</h2>
-                <p className="mt-1.5 text-[14.5px] text-white/55">Tell us within 7 days of delivery, with your order number.</p>
+                <h2 className="text-[22px] font-semibold tracking-[-0.025em]">Need to send something back?</h2>
+                <p className="mt-1.5 text-[15px] text-white/55">Tell us within 7 days of delivery, with your order number.</p>
               </div>
               <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
                 {phone && (

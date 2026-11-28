@@ -171,7 +171,7 @@ test("tracking on: the proxied pixel and gtag, events in the ERP's log under the
   await page.getByLabel("Street Address *").fill("House 9, Road 1");
   await expect(page.getByTestId("delivery-fee")).toHaveText("Tk 60");
   await page.getByRole("button", { name: /Place Order/ }).click();
-  await expect(page.getByRole("heading", { name: "Order Placed Successfully!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Order placed" })).toBeVisible();
   const orderNo = (await page.getByTestId("order-number").innerText()).trim();
   const purchaseId = `purchase_${orderNo}`;
 

@@ -113,7 +113,7 @@ function Panel({ title, subtitle, icon: Icon, children }) {
           <Icon size={16} strokeWidth={2.2} />
         </span>
         <div className="min-w-0">
-          <h2 className="text-[17px] font-bold tracking-[-0.025em] text-ink sm:text-[19px]">{title}</h2>
+          <h2 className="text-[17px] font-semibold tracking-[-0.025em] text-ink sm:text-[19px]">{title}</h2>
           {subtitle && <p className="mt-0.5 text-[13px] leading-snug text-smoke">{subtitle}</p>}
         </div>
       </div>
@@ -553,7 +553,7 @@ export default function CheckoutPage() {
         <div className="animate-pop text-center">
           <span className="relative mx-auto flex h-24 w-24 items-center justify-center">
             <span className="absolute inset-2 animate-halo rounded-full bg-beam" />
-            <span className="relative flex h-20 w-20 animate-check-in items-center justify-center rounded-full bg-beam shadow-beam">
+            <span className="relative flex h-20 w-20 animate-check-in items-center justify-center rounded-full bg-beam">
               {done.kind === "placed" ? (
                 <Check size={34} strokeWidth={3} className="text-ink" />
               ) : (
@@ -561,7 +561,7 @@ export default function CheckoutPage() {
               )}
             </span>
           </span>
-          <p className="mt-7 text-[24px] font-bold tracking-[-0.03em] text-ink md:text-[28px]">
+          <p className="mt-7 text-[24px] font-semibold tracking-[-0.03em] text-ink md:text-[28px]">
             {done.kind === "placed" ? "Order placed" : "Taking you to secure payment"}
           </p>
           <p className="mx-auto mt-2 max-w-[34ch] text-[15px] leading-relaxed text-smoke">
@@ -593,14 +593,14 @@ export default function CheckoutPage() {
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-haze">
             <ShoppingBag size={26} strokeWidth={1.8} className="text-smoke" />
           </span>
-          <p className="mt-6 text-[22px] font-bold tracking-[-0.03em] text-ink md:text-[26px]">
+          <p className="mt-6 text-[22px] font-semibold tracking-[-0.03em] text-ink md:text-[26px]">
             There is nothing to check out
           </p>
           <p className="mx-auto mt-2 max-w-[38ch] text-[15px] leading-relaxed text-smoke">
             Your bag is empty. Add a piece or two and the order form will be waiting here.
           </p>
           <Link href="/shop" className="btn-beam mt-8">
-            Browse the catalogue
+            Browse the shop
           </Link>
         </div>
       </div>
@@ -647,14 +647,14 @@ export default function CheckoutPage() {
                 <ShoppingBag size={17} strokeWidth={2.2} />
               </span>
               <div className="min-w-0">
-                <p className="text-[15.5px] font-bold tracking-[-0.02em] text-ink">{notice.title}</p>
+                <p className="text-[16px] font-semibold tracking-[-0.02em] text-ink">{notice.title}</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-smoke-dark">{notice.body}</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-smoke">{notice.hint}</p>
                 {!notice.blocking && (
                   <button
                     type="button"
                     onClick={() => setNotice(null)}
-                    className="press mt-3 inline-flex h-9 items-center rounded-full bg-paper-pure px-4 text-[13.5px] font-semibold text-ink shadow-soft transition-shadow duration-fast ease-swift hover:shadow-lift"
+                    className="press mt-3 inline-flex h-9 items-center rounded-full bg-paper-pure px-4 text-[14px] font-semibold text-ink shadow-soft transition-shadow duration-fast ease-swift hover:shadow-lift"
                   >
                     Got it
                   </button>
@@ -847,11 +847,11 @@ export default function CheckoutPage() {
                               <Check size={12} strokeWidth={3.2} />
                             </span>
                           </div>
-                          <p className={`mt-1 text-[12.5px] leading-snug ${active ? "text-white/55" : "text-smoke"}`}>
+                          <p className={`mt-1 text-[13px] leading-snug ${active ? "text-white/55" : "text-smoke"}`}>
                             {opt.desc}
                           </p>
                           <p
-                            className={`mt-3 text-[15px] font-bold tabular-nums tracking-[-0.02em] ${
+                            className={`mt-3 text-[15px] font-semibold tabular-nums tracking-[-0.02em] ${
                               free ? (active ? "text-beam" : "text-emerald-600") : ""
                             }`}
                             data-testid={active ? "delivery-fee" : undefined}
@@ -865,7 +865,7 @@ export default function CheckoutPage() {
                 </div>
                 {zoneError && <p className="mt-3 text-[13px] text-signal">{zoneError}</p>}
                 {!quote?.freeShipping && freeOver > 0 && itemsTotal < freeOver && (
-                  <p className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-beam-soft px-3.5 py-2 text-[12.5px] font-medium text-ink">
+                  <p className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-beam-soft px-3.5 py-2 text-[13px] font-medium text-ink">
                     <Tag size={13} strokeWidth={2.4} />
                     {formatPrice(freeOver - itemsTotal)} more and delivery is on us
                   </p>
@@ -907,7 +907,7 @@ export default function CheckoutPage() {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="text-[15px] font-semibold tracking-[-0.02em] text-ink">{opt.label}</p>
-                            <p className="mt-0.5 text-[12.5px] leading-snug text-smoke">{opt.desc}</p>
+                            <p className="mt-0.5 text-[13px] leading-snug text-smoke">{opt.desc}</p>
                           </div>
                           <span
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-fast ease-swift ${
@@ -920,7 +920,7 @@ export default function CheckoutPage() {
                       </label>
                     );
                   })}
-                  <p className="flex items-start gap-2 pt-0.5 text-[12.5px] leading-snug text-smoke">
+                  <p className="flex items-start gap-2 pt-0.5 text-[13px] leading-snug text-smoke">
                     <ShieldCheck size={14} strokeWidth={2.2} className="mt-px shrink-0" />
                     {paymentMethod === "sslcommerz"
                       ? "You'll finish on SSLCommerz's secure page and come straight back here."
@@ -936,7 +936,7 @@ export default function CheckoutPage() {
             <div className="overflow-hidden rounded-4xl bg-paper-pure shadow-soft">
               <div className="p-5 sm:p-6">
                 <div className="mb-1 flex items-center justify-between gap-4">
-                  <h2 className="text-[17px] font-bold tracking-[-0.025em] text-ink sm:text-[19px]">
+                  <h2 className="text-[17px] font-semibold tracking-[-0.025em] text-ink sm:text-[19px]">
                     Your order
                   </h2>
                   <Link
@@ -987,10 +987,10 @@ export default function CheckoutPage() {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="line-clamp-2 text-[14.5px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                              <p className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink">
                                 {item.name}
                               </p>
-                              <p className="mt-1 text-[12.5px] text-smoke">
+                              <p className="mt-1 text-[13px] text-smoke">
                                 Size {item.size} · {formatPrice(unit)} each
                               </p>
                             </div>
@@ -1011,7 +1011,7 @@ export default function CheckoutPage() {
                               </span>
                               <Link
                                 href="/shop"
-                                className="text-[12.5px] font-medium text-smoke underline decoration-haze-dark underline-offset-4 transition-colors duration-fast ease-swift hover:text-ink"
+                                className="text-[13px] font-medium text-smoke underline decoration-haze-dark underline-offset-4 transition-colors duration-fast ease-swift hover:text-ink"
                               >
                                 See something similar
                               </Link>
@@ -1045,7 +1045,7 @@ export default function CheckoutPage() {
                               <span className="ml-auto flex flex-col items-end leading-tight">
                                 {shelf > lineTotal && <WasPrice amount={shelf} className="text-[12px]" />}
                                 <span
-                                  className={`text-[15px] font-bold tabular-nums tracking-[-0.02em] ${
+                                  className={`text-[15px] font-semibold tabular-nums tracking-[-0.02em] ${
                                     shelf > lineTotal ? "text-signal" : "text-ink"
                                   }`}
                                 >
@@ -1081,7 +1081,7 @@ export default function CheckoutPage() {
                       placeholder="Coupon code"
                       aria-label="Coupon code"
                       maxLength={40}
-                      className={`h-11 min-w-0 flex-1 rounded-full border bg-paper-pure px-4 text-[14px] uppercase tracking-[0.04em] text-ink placeholder-smoke-light transition-colors duration-fast ease-swift focus:outline-none ${
+                      className={`h-11 min-w-0 flex-1 rounded-full border bg-paper-pure px-4 text-[14px] uppercase tracking-[0.04em] text-ink placeholder-smoke transition-colors duration-fast ease-swift focus:outline-none ${
                         coupon && !coupon.ok ? "border-signal" : "border-transparent focus:border-ink"
                       }`}
                     />
@@ -1089,7 +1089,7 @@ export default function CheckoutPage() {
                       type="button"
                       onClick={applyCoupon}
                       disabled={applyingCoupon || !couponInput.trim()}
-                      className="press inline-flex h-11 w-[92px] shrink-0 items-center justify-center rounded-full bg-ink text-[13.5px] font-semibold text-paper-pure transition-colors duration-fast ease-swift hover:bg-ink-soft disabled:bg-haze-dark disabled:text-smoke"
+                      className="press inline-flex h-11 w-[92px] shrink-0 items-center justify-center rounded-full bg-ink text-[14px] font-semibold text-paper-pure transition-colors duration-fast ease-swift hover:bg-ink-soft disabled:bg-haze-dark disabled:text-smoke"
                     >
                       {applyingCoupon ? <Spinner size="sm" className="border-white/25 border-t-beam" /> : "Apply"}
                     </button>
@@ -1099,7 +1099,7 @@ export default function CheckoutPage() {
                     <p
                       key={`msg-${coupon.nonce}`}
                       role="status"
-                      className={`mt-2.5 flex animate-pop items-start gap-1.5 px-1 text-[12.5px] leading-snug ${
+                      className={`mt-2.5 flex animate-pop items-start gap-1.5 px-1 text-[13px] leading-snug ${
                         coupon.ok ? "text-emerald-700" : "text-signal"
                       }`}
                     >
@@ -1117,7 +1117,7 @@ export default function CheckoutPage() {
                       {appliedCodes.map((c) => (
                         <span
                           key={c}
-                          className="inline-flex animate-pop items-center gap-1.5 rounded-full bg-ink py-1.5 pl-3 pr-1.5 text-[12.5px] font-semibold tracking-[0.02em] text-paper-pure"
+                          className="inline-flex animate-pop items-center gap-1.5 rounded-full bg-ink py-1.5 pl-3 pr-1.5 text-[13px] font-semibold tracking-[0.02em] text-paper-pure"
                         >
                           {c}
                           <button
@@ -1135,7 +1135,7 @@ export default function CheckoutPage() {
 
                   {/* Discounts the shop applies by itself (the ERP's automatic offers). */}
                   {(quote?.discounts || []).filter((d) => d.automatic).map((d) => (
-                    <p key={d.title} className="mt-2.5 flex items-start gap-1.5 px-1 text-[12.5px] leading-snug text-emerald-700">
+                    <p key={d.title} className="mt-2.5 flex items-start gap-1.5 px-1 text-[13px] leading-snug text-emerald-700">
                       <Check size={13} strokeWidth={3} className="mt-0.5 shrink-0" />
                       {d.title} applied
                     </p>
@@ -1147,7 +1147,7 @@ export default function CheckoutPage() {
                   uses. The order stops being a list here and becomes an
                   amount — the ERP's quote, to the poisha. */}
               <div className="bg-ink p-6 text-paper-pure sm:p-7">
-                <dl className="space-y-3 text-[14.5px]">
+                <dl className="space-y-3 text-[15px]">
                   <div className="flex justify-between gap-4">
                     <dt className="text-white/50">Subtotal</dt>
                     <dd className="tabular-nums" data-testid="quote-items">{formatPrice(itemsTotal)}</dd>
@@ -1169,8 +1169,8 @@ export default function CheckoutPage() {
                 <div className="my-5 border-t border-white/12" />
 
                 <div className="flex items-end justify-between gap-4">
-                  <span className="text-[14.5px] text-white/50">Total</span>
-                  <span className="text-[30px] font-bold leading-none tracking-[-0.03em] tabular-nums" data-testid="quote-total">
+                  <span className="text-[15px] text-white/50">Total</span>
+                  <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums" data-testid="quote-total">
                     {formatPrice(total)}
                   </span>
                 </div>
@@ -1180,8 +1180,8 @@ export default function CheckoutPage() {
                   disabled={!canPlace}
                   className={`btn-base relative mt-6 w-full overflow-hidden py-4 text-[15px] ${
                     blocked
-                      ? "cursor-not-allowed bg-white/10 text-white/45"
-                      : "bg-beam text-ink shadow-beam hover:bg-beam-dark disabled:cursor-wait disabled:bg-beam/75"
+                      ? "cursor-not-allowed bg-white/10 text-white/55"
+                      : "bg-beam text-ink hover:bg-beam-dark disabled:cursor-wait disabled:bg-beam/75"
                   }`}
                 >
                   {placing ? (
@@ -1201,7 +1201,7 @@ export default function CheckoutPage() {
                   )}
                 </button>
 
-                <p className="mt-3.5 text-center text-[12.5px] leading-snug text-white/40">
+                <p className="mt-3.5 text-center text-[13px] leading-snug text-white/55">
                   {blocked
                     ? "Remove it above and this button comes straight back."
                     : "By placing your order you agree to our Terms & Privacy Policy."}
@@ -1221,14 +1221,14 @@ export default function CheckoutPage() {
       >
         <div className="container-custom flex items-center gap-4 py-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[12.5px] text-smoke">
+            <p className="text-[13px] text-smoke">
               {blocked
                 ? "One item needs a look"
                 : !zone
                 ? "Total · pick a delivery zone"
                 : `Total${freeDelivery ? " · free delivery" : ""}`}
             </p>
-            <p className="text-[19px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-ink">
+            <p className="text-[19px] font-semibold leading-tight tracking-[-0.03em] tabular-nums text-ink">
               {formatPrice(total)}
             </p>
           </div>

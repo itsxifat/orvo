@@ -16,8 +16,8 @@ export default function AccountNav({ name, email, initials, image }) {
   const path = usePathname();
 
   return (
-    <div className="bg-white p-6 flex flex-col gap-6">
-      <div className="flex items-center gap-4 pb-6 border-b border-stone-100">
+    <div className="card-quiet p-5 flex flex-col gap-5">
+      <div className="flex items-center gap-4 pb-5 border-b border-haze-dark">
         <div className="w-11 h-11 rounded-full shrink-0 overflow-hidden bg-ink flex items-center justify-center text-paper text-sm font-semibold relative">
           {image ? (
             <Image src={image} alt={name || ""} fill className="object-cover" unoptimized={shouldUnoptimizeImage(image)} />
@@ -26,8 +26,8 @@ export default function AccountNav({ name, email, initials, image }) {
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-ink truncate">{name}</p>
-          <p className="text-[11px] text-smoke mt-0.5 truncate">{email}</p>
+          <p className="text-[15px] font-semibold text-ink truncate">{name}</p>
+          <p className="text-[13px] text-smoke mt-0.5 truncate">{email}</p>
         </div>
       </div>
 
@@ -38,26 +38,26 @@ export default function AccountNav({ name, email, initials, image }) {
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-3 px-3 py-2.5 text-[13px] transition-all border-l-[1.5px]
+              className={`flex h-10 items-center gap-3 rounded-2xl px-3 text-[14px] transition-colors duration-fast ease-swift
                 ${active
-                  ? "border-signal text-ink font-medium bg-paper/60"
-                  : "border-transparent text-smoke hover:text-ink hover:bg-paper/30"
+                  ? "bg-haze text-ink font-medium"
+                  : "text-smoke hover:text-ink hover:bg-haze/60"
                 }`}
             >
-              <Icon size={14} strokeWidth={active ? 2 : 1.5} />
+              <Icon size={16} strokeWidth={1.75} />
               {label}
             </Link>
           );
         })}
       </nav>
 
-      <div className="pt-2 border-t border-stone-100">
+      <div className="pt-3 border-t border-haze-dark">
         <button
           onClick={() => signOut({ callbackUrl: "/" })}
-          className="flex items-center gap-3 px-3 py-2.5 text-[13px] text-smoke hover:text-red-400 transition-colors w-full"
+          className="flex h-10 w-full items-center gap-3 rounded-2xl px-3 text-[14px] text-smoke transition-colors duration-fast ease-swift hover:bg-haze/60 hover:text-signal"
         >
-          <LogOut size={14} strokeWidth={1.5} />
-          Sign Out
+          <LogOut size={16} strokeWidth={1.75} />
+          Sign out
         </button>
       </div>
     </div>

@@ -15,7 +15,12 @@ export default function NewArrivals({ products = [] }) {
           linkLabel="See everything new"
         />
 
-        <div className="grid grid-cols-2 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+        <div
+        className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 ${
+          // Three products fill three columns instead of leaving a fourth empty.
+          products.length === 3 ? "" : "xl:grid-cols-4"
+        }`}
+      >
           {products.slice(0, 8).map((product, i) => (
             <Reveal key={product._id} delay={(i % 4) * 60}>
               <ProductCard product={product} />

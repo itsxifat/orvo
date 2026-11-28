@@ -47,7 +47,7 @@ export default function PaymentFollowUp({ orderNo, checking = false, canPay = fa
   };
 
   return (
-    <div className="bg-white border border-signal/30 p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+    <div className="rounded-3xl bg-paper-pure border border-signal/30 p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
       <div className="flex items-start gap-3">
         {checking ? (
           <Loader2 size={18} className="text-signal animate-spin mt-0.5" />
@@ -70,7 +70,7 @@ export default function PaymentFollowUp({ orderNo, checking = false, canPay = fa
           type="button"
           onClick={pay}
           disabled={paying}
-          className="bg-signal text-white px-6 py-3 text-[11px] uppercase tracking-[2px] font-bold hover:bg-signal disabled:opacity-60"
+          className="btn-base bg-signal text-white hover:bg-signal-dark disabled:opacity-60"
         >
           {paying ? "Opening…" : "Pay now"}
         </button>

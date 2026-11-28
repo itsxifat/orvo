@@ -25,7 +25,7 @@ export default function Badge({ children, variant = "sale", className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-[11.5px] font-semibold tracking-[-0.005em]",
+        "inline-flex items-center rounded-full px-3 py-1 text-[12px] font-semibold",
         variants[variant] || variants.sale,
         className
       )}

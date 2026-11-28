@@ -29,13 +29,13 @@ const DOT = {
 };
 
 const CAPTION_SIZES = {
-  xs: "text-[8px] tracking-[-0.005em]",
-  sm: "text-[9px] tracking-[-0.005em]",
-  md: "text-[10px] tracking-[-0.005em]",
-  lg: "text-[11px] tracking-[-0.005em]",
-  xl: "text-[13px] tracking-[-0.005em]",
-  hero: "text-[15px] tracking-[-0.005em]",
-  fill: "text-[15px] tracking-[-0.005em]",
+  xs: "text-[8px]",
+  sm: "text-[9px]",
+  md: "text-[10px]",
+  lg: "text-[11px]",
+  xl: "text-[13px]",
+  hero: "text-[15px]",
+  fill: "text-[15px]",
 };
 
 export default function Wordmark({
@@ -69,7 +69,7 @@ export default function Wordmark({
           className={cn(
             "uppercase font-semibold mt-[0.5em] pl-[0.1em]",
             CAPTION_SIZES[size] ?? CAPTION_SIZES.md,
-            tone === "paper" ? "text-white/45" : "text-smoke"
+            tone === "paper" ? "text-white/55" : "text-smoke"
           )}
         >
           {caption}

@@ -144,7 +144,7 @@ function LoginForm() {
           action={
             <Link
               href="/auth/forgot-password"
-              className="text-[13.5px] font-medium text-smoke hover:text-ink transition-colors"
+              className="text-[14px] font-medium text-smoke hover:text-ink transition-colors"
             >
               Forgot?
             </Link>

@@ -63,7 +63,7 @@ function OtherSaleCard({ sale }) {
         ))}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-[15px] font-semibold tracking-[-0.015em] text-ink [overflow-wrap:anywhere] sm:truncate">{sale.title}</p>
+        <p className="line-clamp-2 text-[15px] font-semibold text-ink [overflow-wrap:anywhere] sm:truncate">{sale.title}</p>
         <p className="mt-0.5 text-[13px] text-smoke">
           {sale.stats.count} deal{sale.stats.count === 1 ? "" : "s"}
           {sale.stats.maxDiscount > 0 && <> · up to {sale.stats.maxDiscount}% off</>}
@@ -172,8 +172,6 @@ export default function FlashCampaignView({ sale: initial, others = [], preview 
             </div>
           )}
 
-          <div aria-hidden className="absolute -bottom-24 left-1/3 h-[420px] w-[420px] rounded-full bg-signal/20 blur-3xl" />
-
           <div className="relative grid grid-cols-1 gap-6 p-6 sm:gap-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-12">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
@@ -187,30 +185,30 @@ export default function FlashCampaignView({ sale: initial, others = [], preview 
                   </span>
                 ))}
               </div>
-              <h1 className="mt-4 text-[clamp(2rem,7.5vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] [overflow-wrap:anywhere]">{sale.title}</h1>
-              {sale.subtitle && <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-white/60 [overflow-wrap:anywhere]">{sale.subtitle}</p>}
+              <h1 className="mt-4 text-[clamp(2rem,7.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] [overflow-wrap:anywhere]">{sale.title}</h1>
+              {sale.subtitle && <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-white/60 [overflow-wrap:anywhere]">{sale.subtitle}</p>}
               {sale.description && (
-                <p className="mt-3 max-w-2xl whitespace-pre-line text-[14.5px] leading-relaxed text-white/50 [overflow-wrap:anywhere]">{sale.description}</p>
+                <p className="mt-3 max-w-2xl whitespace-pre-line text-[15px] leading-relaxed text-white/50 [overflow-wrap:anywhere]">{sale.description}</p>
               )}
             </div>
 
             <div className="min-w-0 max-w-full">
               {status === "live" && sale.endsAt ? (
                 <>
-                  <p className="mb-2.5 text-[12.5px] text-white/40">Ends in</p>
+                  <p className="mb-2.5 text-[13px] text-white/55">Ends in</p>
                   <CountdownBoxes target={sale.endsAt} tone="light" size="lg" onDone={() => setStatus("ended")} />
                 </>
               ) : status === "live" ? (
                 <p className="text-[14px] font-medium text-white/55">While stocks last</p>
               ) : status === "scheduled" ? (
                 <>
-                  <p className="mb-2.5 text-[12.5px] text-white/40">Starts in</p>
+                  <p className="mb-2.5 text-[13px] text-white/55">Starts in</p>
                   <CountdownBoxes target={sale.startsAt} tone="accent" size="lg" onDone={() => router.refresh()} />
                   <p className="mt-3 text-[13px] text-white/50">Prices go live the moment the countdown ends.</p>
                 </>
               ) : status === "ended" ? (
                 <div>
-                  <p className="text-[20px] font-bold tracking-[-0.02em]">This sale has ended</p>
+                  <p className="text-[20px] font-semibold tracking-[-0.02em]">This sale has ended</p>
                   <Link href="/flash-sale" className="btn-beam mt-4">
                     See the live flash sales <ArrowRight size={15} strokeWidth={2.4} />
                   </Link>

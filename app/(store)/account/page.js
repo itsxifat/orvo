@@ -14,7 +14,7 @@ import { normalizeBdPhone, shouldUnoptimizeImage } from "@/lib/utils";
 
 const inputClass =
   "w-full bg-transparent border-0 border-b border-stone-200 px-0 py-2.5 text-[13px] text-ink placeholder-stone-300 focus:outline-none focus:border-ink transition-colors duration-200";
-const labelClass = "block text-[10px] uppercase tracking-[2px] text-smoke mb-1.5";
+const labelClass = "block text-[13px] font-medium text-ink mb-1.5";
 const localPhone = (value) => String(value || "").replace(/^\+?880/, "0");
 
 // D-953: an address is one line plus the delivery zone it goes to.
@@ -89,11 +89,11 @@ function AddressForm({ initial, onSave, onCancel, saving }) {
         <button
           type="submit"
           disabled={saving}
-          className="bg-ink text-paper text-[11px] uppercase tracking-[2.5px] px-6 py-2.5 hover:bg-signal transition-colors disabled:opacity-50"
+          className="btn-primary disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save address"}
         </button>
-        <button type="button" onClick={onCancel} className="text-[11px] uppercase tracking-[2px] text-smoke hover:text-ink">
+        <button type="button" onClick={onCancel} className="text-[14px] font-medium text-smoke hover:text-ink transition-colors">
           Cancel
         </button>
       </div>
@@ -194,7 +194,7 @@ export default function AccountPage() {
 
   if (!profile) {
     return (
-      <div className="bg-white p-8 space-y-5 animate-pulse">
+      <div className="card-quiet p-8 space-y-5 animate-pulse">
         <div className="h-2.5 bg-stone-100 rounded w-28" />
         <div className="flex items-center gap-4 py-4">
           <div className="w-16 h-16 rounded-full bg-stone-100" />
@@ -220,10 +220,10 @@ export default function AccountPage() {
   return (
     <div className="space-y-4">
       {/* Personal Info */}
-      <div className="bg-white p-8">
+      <div className="card-quiet p-6 sm:p-8">
         <div className="flex items-center gap-2.5 mb-8 pb-5 border-b border-stone-100">
           <UserCircle size={14} strokeWidth={1.5} className="text-smoke" />
-          <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">Personal Info</span>
+          <span className="text-[18px] font-semibold text-ink">Personal info</span>
         </div>
 
         {profile.failed && (
@@ -243,7 +243,7 @@ export default function AccountPage() {
         <form onSubmit={handleSubmit(onProfileSubmit)} className="space-y-6 max-w-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="profile-name" className={labelClass}>Full Name</label>
+              <label htmlFor="profile-name" className={labelClass}>Full name</label>
               <input id="profile-name" {...register("name", { required: true })} className={inputClass} />
               {errors.name && <p className="text-red-400 text-[11px] mt-1.5">Required</p>}
             </div>
@@ -273,26 +273,26 @@ export default function AccountPage() {
             <button
               type="submit"
               disabled={loading}
-              className="bg-ink text-paper text-[11px] uppercase tracking-[2.5px] px-7 py-3 hover:bg-signal transition-colors duration-200 disabled:opacity-50"
+              className="btn-primary disabled:opacity-50"
             >
-              {loading ? "Saving…" : "Save Changes"}
+              {loading ? "Saving…" : "Save changes"}
             </button>
           </div>
         </form>
       </div>
 
       {/* Saved addresses */}
-      <div className="bg-white p-8">
+      <div className="card-quiet p-6 sm:p-8">
         <div className="flex items-center justify-between mb-6 pb-5 border-b border-stone-100">
           <span className="flex items-center gap-2.5">
             <MapPin size={14} strokeWidth={1.5} className="text-smoke" />
-            <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">Saved Addresses</span>
+            <span className="text-[18px] font-semibold text-ink">Saved addresses</span>
           </span>
           {editing === null && addresses.length < 10 && (
             <button
               type="button"
               onClick={() => setEditing("new")}
-              className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[2px] text-signal hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-smoke transition-colors"
             >
               <Plus size={13} /> Add address
             </button>
@@ -307,11 +307,11 @@ export default function AccountPage() {
             editing === a.id ? (
               <AddressForm key={a.id} initial={a} saving={savingAddress} onSave={saveAddress} onCancel={() => setEditing(null)} />
             ) : (
-              <div key={a.id} className="border border-stone-100 p-4 flex items-start justify-between gap-4">
+              <div key={a.id} className="rounded-2xl border border-haze-dark p-4 flex items-start justify-between gap-4">
                 <div className="text-[12px] text-smoke space-y-0.5">
                   <p className="text-[13px] text-ink font-medium">
                     {a.label || a.name}
-                    {a.isDefault && <span className="ml-2 text-[9px] uppercase tracking-[2px] text-signal">Default</span>}
+                    {a.isDefault && <span className="ml-2 rounded-full bg-haze px-2 py-0.5 text-[12px] font-medium text-ink">Default</span>}
                   </p>
                   <p>{a.name} · {localPhone(a.phone)}</p>
                   <p>{[a.addressLine, a.area].filter(Boolean).join(", ")}</p>
@@ -336,15 +336,15 @@ export default function AccountPage() {
 
       {/* Change Password */}
       {profile.hasPassword !== false && (
-        <div className="bg-white p-8">
+        <div className="card-quiet p-6 sm:p-8">
           <div className="flex items-center gap-2.5 mb-8 pb-5 border-b border-stone-100">
             <Lock size={14} strokeWidth={1.5} className="text-smoke" />
-            <span className="text-[10px] uppercase tracking-[2.5px] text-smoke">Change Password</span>
+            <span className="text-[18px] font-semibold text-ink">Change password</span>
           </div>
 
           <form onSubmit={pwSubmit(onPasswordSubmit)} className="space-y-6 max-w-sm">
             <div>
-              <label htmlFor="pw-current" className={labelClass}>Current Password</label>
+              <label htmlFor="pw-current" className={labelClass}>Current password</label>
               <div className="relative">
                 <input
                   id="pw-current"
@@ -368,7 +368,7 @@ export default function AccountPage() {
             </div>
 
             <div>
-              <label htmlFor="pw-new" className={labelClass}>New Password</label>
+              <label htmlFor="pw-new" className={labelClass}>New password</label>
               <div className="relative">
                 <input
                   id="pw-new"
@@ -399,9 +399,9 @@ export default function AccountPage() {
               <button
                 type="submit"
                 disabled={pwLoading}
-                className="bg-ink text-paper text-[11px] uppercase tracking-[2.5px] px-7 py-3 hover:bg-signal transition-colors duration-200 disabled:opacity-50"
+                className="btn-primary disabled:opacity-50"
               >
-                {pwLoading ? "Updating…" : "Update Password"}
+                {pwLoading ? "Updating…" : "Update password"}
               </button>
             </div>
           </form>

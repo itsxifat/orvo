@@ -15,7 +15,7 @@ export default function SectionHead({ title, href, linkLabel = "View all", tone 
     <div className="mb-7 flex items-end justify-between gap-4 md:mb-10 md:gap-6">
       <div className="min-w-0">
         <h2
-          className={`text-[clamp(1.75rem,6.4vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.035em] ${
+          className={`text-[clamp(1.75rem,6.4vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.03em] ${
             light ? "text-paper-pure" : "text-ink"
           }`}
         >
@@ -27,7 +27,7 @@ export default function SectionHead({ title, href, linkLabel = "View all", tone 
         <Link
           href={href}
           aria-label={linkLabel}
-          className={`group inline-flex shrink-0 items-center gap-2 pb-1 text-[14.5px] font-semibold transition-colors duration-base ease-swift sm:pb-1.5 ${
+          className={`group inline-flex shrink-0 items-center gap-2 pb-1 text-[15px] font-semibold transition-colors duration-base ease-swift sm:pb-1.5 ${
             light ? "text-white/60 hover:text-white" : "text-smoke hover:text-ink"
           }`}
         >

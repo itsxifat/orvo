@@ -31,12 +31,12 @@ export default async function TermsPage() {
     paymentGateways?.cod?.enabled !== false ? "Cash on Delivery (COD)" : null,
   ].filter(Boolean);
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
       <div className="bg-paper border-b border-smoke/15 py-14">
         <div className="container-custom">
-          <p className="text-smoke text-[10px] uppercase tracking-[-0.005em] mb-3">Legal</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Terms & Conditions</h1>
+          <p className="text-smoke text-[13px] font-medium mb-3">Legal</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Terms & conditions</h1>
           <p className="text-smoke text-sm">Last updated: {LAST_UPDATED}</p>
         </div>
       </div>
@@ -81,9 +81,9 @@ export default async function TermsPage() {
                 <li>Standard delivery takes 3–7 business days depending on your location.</li>
                 <li>Delivery times are estimates and are not guaranteed. We are not liable for delays caused by courier services or circumstances beyond our control.</li>
                 {freeOver ? (
-                  <li>Free shipping is available on orders over {formatPrice(freeOver)}. A standard shipping fee applies to smaller orders; see our <Link href="/shipping">Shipping &amp; Delivery</Link> page.</li>
+                  <li>Free shipping is available on orders over {formatPrice(freeOver)}. A standard shipping fee applies to smaller orders; see our <Link href="/shipping">Shipping &amp; delivery</Link> page.</li>
                 ) : (
-                  <li>A shipping fee applies to every order, shown at checkout; see our <Link href="/shipping">Shipping &amp; Delivery</Link> page for the fees.</li>
+                  <li>A shipping fee applies to every order, shown at checkout; see our <Link href="/shipping">Shipping &amp; delivery</Link> page for the fees.</li>
                 )}
                 <li>Risk of loss and title for items pass to you upon delivery.</li>
               </ul>

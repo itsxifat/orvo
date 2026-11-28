@@ -81,7 +81,6 @@ module.exports = {
         soft: "0 1px 2px rgba(15,15,17,0.04), 0 10px 28px -14px rgba(15,15,17,0.14)",
         lift: "0 2px 6px rgba(15,15,17,0.05), 0 22px 48px -20px rgba(15,15,17,0.22)",
         pop: "0 24px 60px -24px rgba(15,15,17,0.35)",
-        beam: "0 14px 34px -14px rgba(255,201,60,0.7)",
         inset: "inset 0 0 0 1px rgba(15,15,17,0.06)",
       },
       maxWidth: {
@@ -93,8 +92,6 @@ module.exports = {
         "slide-in-left": "slideInLeft 0.3s ease-out",
         "slide-up": "slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
         rise: "rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "pulse-dot": "pulseDot 1.8s ease-in-out infinite",
-        float: "float 7s ease-in-out infinite",
         // One pass, never loops — see components/auth/AuthBackdrop.js.
         rake: "rake 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both",
         // Enter animations. `reveal` is what <Reveal> plays on scroll; `pop`
@@ -107,7 +104,8 @@ module.exports = {
         shake: "shake 440ms var(--ease-out) both",
         // The tick on the order-placed overlay: ring first, then the mark.
         "check-in": "checkIn 520ms var(--ease-spring) both",
-        halo: "halo 1.6s var(--ease-soft) infinite",
+        // One ring outward when the order lands, then still.
+        halo: "halo 1.6s var(--ease-soft) both",
         // A light travelling under a button that is busy doing something.
         sweep: "sweep 1.15s linear infinite",
       },
@@ -151,14 +149,6 @@ module.exports = {
         rise: {
           "0%": { transform: "translateY(18px)", opacity: "0" },
           "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        pulseDot: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.35", transform: "scale(0.75)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
         },
         // The skew is carried in the keyframes, not on the element: a transform
         // set in CSS would be overwritten by the one being animated here.

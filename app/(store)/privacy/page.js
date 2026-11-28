@@ -6,7 +6,7 @@ import { telHref } from "@/lib/siteInfo";
 // Website → Settings); the canonical address and share text come with it
 // (lib/seo.js).
 export const metadata = pageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy policy",
   description: "Orvo's privacy policy — how we collect, use, and protect your information.",
   path: "/privacy",
 });
@@ -19,12 +19,12 @@ const LAST_UPDATED = "1 May 2025";
 export default async function PrivacyPolicyPage() {
   const { phone, email, address } = await getSiteInfo();
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
       <div className="bg-paper border-b border-smoke/15 py-14">
         <div className="container-custom">
-          <p className="text-smoke text-[10px] uppercase tracking-[-0.005em] mb-3">Legal</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Privacy Policy</h1>
+          <p className="text-smoke text-[13px] font-medium mb-3">Legal</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-ink mb-3">Privacy policy</h1>
           <p className="text-smoke text-sm">Last updated: {LAST_UPDATED}</p>
         </div>
       </div>

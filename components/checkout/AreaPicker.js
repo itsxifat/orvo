@@ -62,7 +62,7 @@ export function useThanas(districtId) {
 }
 
 const selectClass =
-  "w-full border border-smoke bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-signal transition-colors";
+  "input-base";
 
 /**
  * Two selects. `value` is `{ districtId, thanaId }` (numbers or ""), `onChange`

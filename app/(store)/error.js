@@ -10,7 +10,7 @@ export default function StoreError({ reset }) {
     <div className="container-custom py-16 md:py-24">
       <div className="card-quiet mx-auto max-w-[560px] px-6 py-12 text-center sm:px-10 sm:py-14">
         <span className="eyebrow">Sorry</span>
-        <h1 className="mt-4 text-[clamp(1.75rem,6vw,2.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+        <h1 className="mt-4 text-[clamp(1.75rem,6vw,2.6rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink">
           We couldn&apos;t load this page
         </h1>
         <p className="mx-auto mt-3 max-w-[40ch] text-[15px] leading-relaxed text-smoke">

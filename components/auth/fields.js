@@ -19,7 +19,7 @@ export const GoogleIcon = () => (
 export function AuthHeading({ title, children }) {
   return (
     <div className="mb-8">
-      <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-bold text-ink leading-[1.05] tracking-[-0.035em]">
+      <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-semibold text-ink leading-[1.05] tracking-[-0.03em]">
         {title}
       </h1>
       {children && (
@@ -30,7 +30,7 @@ export function AuthHeading({ title, children }) {
 }
 
 const fieldBase =
-  "w-full rounded-2xl border bg-paper-pure px-5 py-3.5 text-[15px] text-ink placeholder-smoke-light transition-all duration-200 focus:outline-none focus:ring-2";
+  "w-full rounded-2xl border bg-paper-pure px-5 py-3.5 text-[15px] text-ink placeholder-smoke transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 focus:outline-none focus:ring-2";
 
 // Tie a label to its field so it is the field's accessible name.
 const fieldId = (props) => props.id || (props.name ? `field-${props.name}` : undefined);
@@ -121,7 +121,7 @@ export function GoogleButton({ loading, onClick, label = "Continue with Google" 
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="w-full rounded-full border border-haze-dark bg-paper-pure py-3.5 px-6 flex items-center justify-center gap-3 text-[15px] font-semibold text-ink hover:border-ink hover:shadow-soft active:scale-[0.99] transition-all duration-200 disabled:opacity-60"
+      className="w-full rounded-full border border-haze-dark bg-paper-pure py-3.5 px-6 flex items-center justify-center gap-3 text-[15px] font-semibold text-ink hover:border-ink hover:shadow-soft active:scale-[0.99] transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 disabled:opacity-60"
     >
       <GoogleIcon />
       {loading ? "Redirectingâ€¦" : label}
@@ -144,7 +144,7 @@ export function SubmitButton({ loading, children, loadingLabel = "Just a momentâ
     <button
       type="submit"
       disabled={loading}
-      className="w-full rounded-full bg-ink text-paper-pure py-4 text-[15px] font-semibold tracking-[-0.01em] shadow-soft hover:bg-ink-soft hover:shadow-lift active:scale-[0.99] disabled:bg-haze disabled:text-smoke disabled:shadow-none disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2.5"
+      className="w-full rounded-full bg-ink text-paper-pure py-4 text-[15px] font-semibold shadow-soft hover:bg-ink-soft hover:shadow-lift active:scale-[0.99] disabled:bg-haze disabled:text-smoke disabled:shadow-none disabled:cursor-not-allowed transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 flex items-center justify-center gap-2.5"
     >
       {loading && (
         <span className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" />
@@ -155,5 +155,5 @@ export function SubmitButton({ loading, children, loadingLabel = "Just a momentâ
 }
 
 export function AuthFootLink({ children }) {
-  return <p className="text-center text-[14.5px] text-smoke mt-8">{children}</p>;
+  return <p className="text-center text-[15px] text-smoke mt-8">{children}</p>;
 }

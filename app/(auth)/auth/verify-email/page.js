@@ -94,7 +94,7 @@ function VerifyEmailForm() {
         <MailOpen size={24} strokeWidth={2} className="text-ink" />
       </span>
 
-      <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-bold text-ink leading-[1.05] tracking-[-0.035em] mt-6">
+      <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-semibold text-ink leading-[1.05] tracking-[-0.03em] mt-6">
         Verify your email
       </h1>
       <p className="text-[15px] text-smoke leading-relaxed mt-3">
@@ -115,7 +115,7 @@ function VerifyEmailForm() {
               onChange={(e) => handleChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               aria-label={`Digit ${i + 1}`}
-              className={`w-full aspect-square max-w-[62px] rounded-2xl border-2 bg-paper-pure text-center text-[22px] font-semibold text-ink tabular-nums transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ink/10 ${
+              className={`w-full aspect-square max-w-[62px] rounded-2xl border-2 bg-paper-pure text-center text-[22px] font-semibold text-ink tabular-nums transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-200 focus:outline-none focus:ring-2 focus:ring-ink/10 ${
                 digit ? "border-ink" : "border-haze-dark focus:border-ink"
               }`}
             />

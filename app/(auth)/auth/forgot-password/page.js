@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
           <span className="w-14 h-14 rounded-full bg-beam flex items-center justify-center">
             <MailCheck size={24} strokeWidth={2} className="text-ink" />
           </span>
-          <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-bold text-ink leading-[1.05] tracking-[-0.035em] mt-6">
+          <h1 className="text-[clamp(1.9rem,3vw,2.4rem)] font-semibold text-ink leading-[1.05] tracking-[-0.03em] mt-6">
             Check your email
           </h1>
           <p className="text-[15px] text-smoke leading-relaxed mt-3">

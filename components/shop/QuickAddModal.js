@@ -87,7 +87,6 @@ export default function QuickAddModal({ product: summary, onClose }) {
   };
 
   const shownWas = selectedVariant ? selectedVariant.compareAt : lowestWas;
-  const reduced = selectedVariant ? selectedVariant.compareAt > unitPrice : !!lowestWas;
 
   return (
     <div className="fixed inset-0 z-[85] flex items-end justify-center p-0 sm:items-center sm:p-4">
@@ -138,12 +137,12 @@ export default function QuickAddModal({ product: summary, onClose }) {
               {hasDeals ? "Flash price" : "Quick add"}
             </span>
             <Link href={`/shop/${summary.slug}`} onClick={onClose} className="block mt-2.5">
-              <h3 className="text-[17px] font-bold text-ink tracking-[-0.025em] leading-snug line-clamp-2 hover:text-signal transition-colors">
+              <h3 className="text-[17px] font-semibold text-ink tracking-[-0.025em] leading-snug line-clamp-2 hover:text-signal transition-colors">
                 {summary.name}
               </h3>
             </Link>
             <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className={cn("text-[19px] font-bold tabular-nums tracking-[-0.02em]", reduced ? "text-signal" : "text-ink")}>
+              <span className={"text-[19px] font-semibold tabular-nums tracking-[-0.02em] text-ink"}>
                 {selectedVariant
                   ? formatPrice(unitPrice)
                   : minPrice !== maxPrice && !lowestWas

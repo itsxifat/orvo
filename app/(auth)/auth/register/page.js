@@ -130,7 +130,7 @@ export default function RegisterPage() {
           })}
         />
 
-        <p className="text-[13.5px] text-smoke leading-relaxed">
+        <p className="text-[14px] text-smoke leading-relaxed">
           By creating an account you agree to our{" "}
           <Link href="/terms" className="text-ink font-medium hover:text-signal transition-colors">
             Terms

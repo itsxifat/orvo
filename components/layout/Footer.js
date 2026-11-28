@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Truck, RefreshCw, Headphones, Users } from "lucide-react";
+import { ArrowUpRight, Truck, RefreshCw, MessageCircle, Phone, Users } from "lucide-react";
 import { useSettings } from "@/context/SettingsContext";
 import { normalizeSiteInfo, telHref } from "@/lib/siteInfo";
 import Wordmark from "@/components/brand/Wordmark";
@@ -66,14 +66,12 @@ export default function Footer() {
       href: "/shipping",
     },
     { Icon: RefreshCw, title: "7-day exchange", note: "Wrong size? Send it back", href: "/returns" },
-    {
-      Icon: Headphones,
-      title: "Real people",
-      note: whatsapp ? "Message us on WhatsApp" : phone ? `Call ${phone}` : "We answer every message",
-      href: whatsapp ? `https://wa.me/${whatsapp}` : phone ? telHref(phone) : null,
-      external: !!whatsapp,
-    },
-  ];
+    whatsapp
+      ? { Icon: MessageCircle, title: "Message us", note: "On WhatsApp", href: `https://wa.me/${whatsapp}`, external: true }
+      : phone
+      ? { Icon: Phone, title: "Call us", note: phone, href: telHref(phone) }
+      : null,
+  ].filter(Boolean);
 
   const socials = [
     { label: "Instagram", href: social.instagram },
@@ -93,7 +91,7 @@ export default function Footer() {
       <div className="rounded-4xl md:rounded-5xl bg-ink text-paper-pure overflow-hidden">
 
         {/* ── Promises ─────────────────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 sm:p-8 lg:p-10 pb-0">
+        <div className={`grid grid-cols-1 gap-4 p-6 sm:p-8 lg:p-10 pb-0 ${promises.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {promises.map(({ Icon, title, note, href, external }) => {
             const body = (
               <>
@@ -101,8 +99,8 @@ export default function Footer() {
                   <Icon size={19} strokeWidth={2} className="text-ink" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-semibold tracking-[-0.015em]">{title}</p>
-                  <p className="text-[13px] text-white/45 mt-0.5 truncate">{note}</p>
+                  <p className="text-[15px] font-semibold">{title}</p>
+                  <p className="text-[13px] text-white/55 mt-0.5 truncate">{note}</p>
                 </div>
               </>
             );
@@ -160,7 +158,7 @@ export default function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-4 py-2 text-[13.5px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-4 py-2 text-[14px] font-medium text-white/60 hover:bg-white/10 hover:text-white transition-colors"
                     >
                       {s.label}
                       <ArrowUpRight size={13} strokeWidth={2.2} />
@@ -173,13 +171,13 @@ export default function Footer() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-9">
               {COLUMNS.map((col) => (
                 <nav key={col.label} aria-label={col.label}>
-                  <p className="text-[13px] font-semibold text-white/35 mb-4">{col.label}</p>
+                  <p className="text-[13px] font-semibold text-white/55 mb-4">{col.label}</p>
                   <ul className="space-y-2.5">
                     {col.links.map((link) => (
                       <li key={link.href + link.label}>
                         <Link
                           href={link.href}
-                          className="text-[14.5px] text-white/70 hover:text-beam transition-colors"
+                          className="text-[15px] text-white/70 hover:text-beam transition-colors"
                         >
                           {link.about ? `About ${siteName}` : link.label}
                         </Link>
@@ -190,8 +188,8 @@ export default function Footer() {
               ))}
 
               <div>
-                <p className="text-[13px] font-semibold text-white/35 mb-4">Contact</p>
-                <ul className="space-y-2.5 text-[14.5px] text-white/70">
+                <p className="text-[13px] font-semibold text-white/55 mb-4">Contact</p>
+                <ul className="space-y-2.5 text-[15px] text-white/70">
                   {address && <li className="leading-relaxed">{address}</li>}
                   {phone && (
                     <li>
@@ -214,7 +212,7 @@ export default function Footer() {
 
           {/* ── Legal ──────────────────────────────────────────────────────── */}
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row md:mt-12">
-            <p className="text-[13px] text-white/30 order-2 sm:order-1">
+            <p className="text-[13px] text-white/55 order-2 sm:order-1">
               © {new Date().getFullYear()} {siteName}. All rights reserved.
             </p>
             {payments.length > 0 && (
@@ -222,7 +220,7 @@ export default function Footer() {
                 {payments.map((m) => (
                   <li
                     key={m}
-                    className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[12px] text-white/45"
+                    className="rounded-full bg-white/[0.06] px-3 py-1.5 text-[12px] text-white/55"
                   >
                     {m}
                   </li>

@@ -92,7 +92,7 @@ export default function CustomUrlExperience() {
             )}
 
             <div className="p-6 text-center">
-              {modal.title && <h3 className="text-lg font-bold text-ink mb-2">{modal.title}</h3>}
+              {modal.title && <h3 className="text-lg font-semibold text-ink mb-2">{modal.title}</h3>}
               {modal.text && <p className="text-[14px] text-smoke leading-relaxed whitespace-pre-line">{modal.text}</p>}
               {modal.ctaText && (
                 modal.ctaLink ? (
