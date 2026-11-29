@@ -47,7 +47,7 @@ export default function ProductCard({ product, priority = false, sizes }) {
       <div className="group flex h-full flex-col" data-testid="product-card">
         {/* ── Image frame ─────────────────────────────────────────────────── */}
         <div className="media-lift relative aspect-[4/5] overflow-hidden rounded-[22px] bg-haze sm:rounded-3xl">
-          <Image
+          <Image quality={90}
             src={mainImage}
             alt={product.name}
             fill
@@ -57,7 +57,7 @@ export default function ProductCard({ product, priority = false, sizes }) {
             sizes={imageSizes}
           />
           {hoverImage && (
-            <Image
+            <Image quality={90}
               src={hoverImage}
               alt=""
               fill

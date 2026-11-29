@@ -355,7 +355,9 @@ export default function ImageViewer({ images, index, name, onIndexChange, onClos
             alt={count > 1 ? `${name} — photo ${index + 1} of ${count}` : name}
             fill
             priority
-            sizes="100vw"
+            // Twice the screen: the photo is zoomed with a CSS scale, so it is fetched at the
+            // ERP's largest size (2560px) rather than at screen width, and stays sharp zoomed in.
+            sizes="200vw"
             quality={90}
             unoptimized={shouldUnoptimizeImage(src)}
             draggable={false}

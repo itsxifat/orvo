@@ -21,7 +21,7 @@ import {
   SITE_URL,
   variantPath,
 } from "../lib/seo.js";
-import { mapCard } from "../lib/storefront-map.js";
+import { imageUrl, mapCard } from "../lib/storefront-map.js";
 
 // A product as lib/storefront-map.js → mapProduct shapes it.
 function product(overrides = {}) {
@@ -151,8 +151,18 @@ test("cards carry their photos at full size too, for the sitemap", () => {
     price: { min: { taka: "500.00" }, max: { taka: "500.00" } },
     images: [{ urls: { thumb: "t", card: "https://erp.example/media/a/card", full: "https://erp.example/media/a/full" } }],
   });
-  assert.deepEqual(card.images, ["https://erp.example/media/a/card"]);
+  // A card shows the 1600px size (resized by the site), so 2x and 3x screens stay sharp.
+  assert.deepEqual(card.images, ["https://erp.example/media/a/full"]);
   assert.deepEqual(card.fullImages, ["https://erp.example/media/a/full"]);
+});
+
+test("an image size that is missing falls back to a LARGER one first, never a smaller one while a larger exists", () => {
+  const urls = { thumb: "t", card: "c", full: "f" };
+  assert.equal(imageUrl({ urls }, "xl"), "f");
+  assert.equal(imageUrl({ urls: { thumb: "t", card: "c", full: "f", xl: "x" } }, "xl"), "x");
+  assert.equal(imageUrl({ urls: { thumb: "t", full: "f" } }, "card"), "f");
+  assert.equal(imageUrl({ urls: { thumb: "t" } }, "full"), "t");
+  assert.equal(imageUrl({}, "full"), null);
 });
 
 test("a product in one size is a Product with one offer, and colours give each variant its photo", () => {

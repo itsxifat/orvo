@@ -61,7 +61,7 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
   return (
     <article className={cn("group flex min-w-0 flex-col", t.card, className)}>
       <div className={cn("media-lift relative aspect-[4/5] overflow-hidden", t.frame)}>
-        <Image
+        <Image quality={90}
           src={image}
           alt={product.name}
           fill
@@ -70,7 +70,7 @@ export default function FlashDealCard({ item, onBuy, mode = "live", tone = "ligh
           sizes={imageSizes}
         />
         {hover && (
-          <Image
+          <Image quality={90}
             src={hover}
             alt=""
             fill

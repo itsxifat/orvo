@@ -23,7 +23,7 @@ export default function FlashCampaignBlock({ sale, maxRows = 2 }) {
     <section id={sale.slug} className="min-w-0 scroll-mt-40" aria-labelledby={`${sale.slug}-title`}>
       {sale.bannerImage && (
         <div className="relative mb-8 aspect-[16/7] overflow-hidden rounded-4xl bg-haze sm:aspect-[16/5] md:rounded-5xl">
-          <Image
+          <Image quality={90}
             src={sale.bannerImage}
             alt=""
             fill

@@ -56,6 +56,12 @@ const nextConfig = {
     dangerouslyAllowSVG: false,
     // WebP only: the fast sweet spot (the ERP already serves WebP sizes).
     formats: ["image/webp"],
+    // Next's widths plus 2560, the ERP's largest size (xl): a full-width hero or a zoomed
+    // photo on a 2x laptop asks for ~2,700px, and without 2560 it jumped to 3840.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
+    // 75 (Next's default) for small things; 90 where a picture is the point (hero, product
+    // photos, cards). The ERP's WebP is already lossy, so a second pass at 75 showed.
+    qualities: [75, 90],
     remotePatterns: [
       ...mediaPatterns,
       // The hero's placeholder slides, shown until staff upload their own.

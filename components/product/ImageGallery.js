@@ -348,7 +348,7 @@ export default function ImageGallery({ images = [], name }) {
                   : "opacity-55 hover:opacity-100",
               ].join(" ")}
             >
-              <Image
+              <Image quality={90}
                 src={img}
                 alt={`${name} view ${i + 1}`}
                 fill
@@ -388,7 +388,7 @@ export default function ImageGallery({ images = [], name }) {
               ref={zoomLayerRef}
               className="absolute inset-0 transition-transform duration-base ease-swift"
             >
-              <Image
+              <Image quality={90}
                 src={src}
                 alt={name}
                 fill
@@ -559,7 +559,7 @@ export default function ImageGallery({ images = [], name }) {
                 willChange: "transform",
               }}
             >
-              <Image
+              <Image quality={90}
                 src={src}
                 alt={name}
                 fill

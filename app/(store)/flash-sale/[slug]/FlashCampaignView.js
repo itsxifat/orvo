@@ -160,7 +160,7 @@ export default function FlashCampaignView({ sale: initial, others = [], preview 
         <section className="relative mt-5 overflow-hidden rounded-4xl bg-ink text-paper-pure md:mt-6 md:rounded-5xl">
           {sale.bannerImage && (
             <div className="relative aspect-[16/8] w-full overflow-hidden sm:aspect-[16/5] lg:max-h-[440px]">
-              <Image
+              <Image quality={90}
                 src={sale.bannerImage}
                 alt=""
                 fill

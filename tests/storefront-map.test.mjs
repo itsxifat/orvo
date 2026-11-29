@@ -77,7 +77,7 @@ test("a card shows what is paid now with the regular price struck through", () =
   assert.equal(card.discount, 19);
   assert.equal(card.onSale, true);
   assert.equal(card.flash, null);
-  assert.deepEqual(card.images, ["https://erp.test/media/o/f1/card", "https://erp.test/media/o/f2/card"]);
+  assert.deepEqual(card.images, ["https://erp.test/media/o/f1/full", "https://erp.test/media/o/f2/full"]);
 });
 
 test("a card without a saving has nothing struck through", () => {

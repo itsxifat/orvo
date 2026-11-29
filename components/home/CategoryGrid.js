@@ -23,7 +23,7 @@ function CategoryPanel({ cat, priority = false, className = "" }) {
       className={`group relative flex flex-col justify-end overflow-hidden rounded-4xl bg-ink transition-shadow duration-slow ease-swift hover:shadow-lift ${className}`}
     >
       {cat.image ? (
-        <Image
+        <Image quality={90}
           src={cat.image}
           alt={cat.name}
           fill
@@ -87,7 +87,7 @@ function SingleCollection({ cat }) {
 
       <div className="relative aspect-[4/5] overflow-hidden bg-haze">
         {cat.image ? (
-          <Image
+          <Image quality={90}
             src={cat.image}
             alt={cat.name}
             fill
