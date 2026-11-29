@@ -17,6 +17,35 @@ import WasPrice from "@/components/ui/WasPrice";
 import { CountdownText } from "@/components/flash/Countdown";
 import { useAddToBag } from "@/components/product/useAddToBag";
 import { coloursOf, galleryFor, priceSummary } from "@/lib/storefront-map";
+import { deliveryFacts } from "@/lib/delivery";
+
+// What delivery costs and how to pay, from the ERP's settings only (lib/delivery.js).
+function DeliveryTab({ settings }) {
+  const { zones, freeOver, cod, online } = deliveryFacts(settings);
+  return (
+    <div className="space-y-4">
+      {zones.length > 0 && (
+        <dl className="divide-y divide-haze-dark rounded-2xl border border-haze-dark">
+          {zones.map((z) => (
+            <div key={z.key} className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <dt>{z.label}</dt>
+              <dd className="tabular-nums text-ink">{formatPrice(z.fee)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <ul className="space-y-1.5">
+        {freeOver && <li>Delivery is free on orders over {formatPrice(freeOver)}.</li>}
+        {cod && <li>Cash on delivery is available.</li>}
+        {online && <li>Pay online with bKash, Nagad or a card at checkout.</li>}
+        {!zones.length && <li>The delivery fee for your address is shown at checkout.</li>}
+      </ul>
+      <Link href="/shipping" className="inline-flex text-[14px] font-semibold text-ink underline-offset-4 hover:underline">
+        Shipping &amp; delivery
+      </Link>
+    </div>
+  );
+}
 
 function SizeChartModal({ chart, onClose }) {
   return (
@@ -298,14 +327,7 @@ export default function ProductDetailClient({ product, related = [], categoryPat
                     </dl>
                   )}
 
-                  {activeTab === "delivery" && (
-                    <ul className="space-y-2">
-                      <li>Dhaka city — 1 to 2 working days.</li>
-                      <li>Everywhere else in Bangladesh — 2 to 4 working days.</li>
-                      <li>Cash on delivery available on every order.</li>
-                      <li>Free delivery once your bag passes Tk 1,500.</li>
-                    </ul>
-                  )}
+                  {activeTab === "delivery" && <DeliveryTab settings={settings} />}
                 </div>
               </div>
             )}

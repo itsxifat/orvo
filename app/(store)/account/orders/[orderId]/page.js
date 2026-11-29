@@ -80,7 +80,7 @@ export default async function OrderDetailPage({ params: paramsPromise }) {
   const order = await getShopperOrder(orderNo, { accountId: session.user.id });
   if (!order) notFound();
 
-  const paymentLabel = order.paymentMethod === "cod" ? "Cash on Delivery" : "Online Payment (SSLCommerz)";
+  const paymentLabel = order.paymentMethod === "cod" ? "Cash on delivery" : "Online payment (SSLCommerz)";
   const online = order.paymentMethod === "sslcommerz";
   const cancelled = order.orderStatus === "cancelled";
 

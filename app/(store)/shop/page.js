@@ -28,7 +28,7 @@ function describe(searchParams, { list, categories }, site) {
   const siteName = site?.siteInfo?.siteName || DEFAULT_SITE_NAME;
   const asked = searchParams?.category;
   const category = asked ? categories.find((c) => c.slug === asked || c._id === asked) || null : null;
-  const info = shopPageInfo(searchParams, { category, total: list?.total ?? null, siteName });
+  const info = shopPageInfo(searchParams, { category, total: list?.total ?? null, siteName, cod: site?.paymentGateways?.cod?.enabled !== false });
   // An unknown category or an empty page is not worth a place in search results.
   const index = info.index && !(asked && !category) && !(list && list.total === 0);
   return { siteName, category, info: { ...info, index } };

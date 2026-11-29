@@ -25,7 +25,7 @@ export async function generateMetadata() {
   const name = site?.siteInfo?.siteName || DEFAULT_SITE_NAME;
   return pageMetadata({
     title: { absolute: `${name} — ${TAGLINE}` },
-    description: `${name} builds considered, everyday clothing for men, women and kids. Shop new drops, core essentials and seasonal edits — cash on delivery across Bangladesh.`,
+    description: `${name} builds considered, everyday clothing. Shop new drops and core essentials${site?.paymentGateways?.cod?.enabled !== false ? " — cash on delivery across Bangladesh" : ""}.`,
     path: "/",
     siteName: name,
   });

@@ -17,7 +17,10 @@ export async function generateMetadata() {
   const settings = await getSite();
   const name = settings?.siteInfo?.siteName || DEFAULT_SITE_NAME;
   const title = `${name} — ${TAGLINE}`;
-  const description = `${name} builds considered, everyday clothing for men, women and kids. Shop new drops, core essentials and seasonal edits online, with cash on delivery across Bangladesh.`;
+  // Only what the shop is and what the ERP has switched on — no audience or
+  // range the catalogue does not carry.
+  const cod = settings?.paymentGateways?.cod?.enabled !== false;
+  const description = `${name} builds considered, everyday clothing. Shop new drops and core essentials online${cod ? ", with cash on delivery across Bangladesh" : ""}.`;
   const other = {};
   if (process.env.BING_SITE_VERIFICATION) other["msvalidate.01"] = process.env.BING_SITE_VERIFICATION;
   if (process.env.FACEBOOK_DOMAIN_VERIFICATION) other["facebook-domain-verification"] = process.env.FACEBOOK_DOMAIN_VERIFICATION;
@@ -26,7 +29,7 @@ export async function generateMetadata() {
     title: { default: title, template: `%s | ${name}` },
     description,
     applicationName: name,
-    keywords: [name, "clothing", "essentials", "fashion", "online shopping", "men", "women", "kids", "Bangladesh", "Dhaka", "cash on delivery"],
+    keywords: [name, "clothing", "essentials", "fashion", "online shopping", "Bangladesh", "Dhaka", ...(cod ? ["cash on delivery"] : [])],
     category: "shopping",
     // No title or description here: each page's own become its og:title and
     // og:description (a page that sets none inherits them from its metadata).

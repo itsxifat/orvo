@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Truck, RefreshCw, ArrowUpRight } from "lucide-react";
 import { useSettings } from "@/context/SettingsContext";
+import { deliveryHeadline } from "@/lib/delivery";
 
 // The strip above the navbar.
 //
@@ -16,23 +17,6 @@ import { useSettings } from "@/context/SettingsContext";
 // over the whole strip as a single yellow pill — a real message reads
 // differently from the standing promises.
 
-/** "Tk 1,500" from the ERP's free-delivery threshold (whole taka, display only). */
-function takaLabel(amount) {
-  const n = Number(amount);
-  return `Tk ${(Number.isFinite(n) ? n : 0).toLocaleString("en-BD")}`;
-}
-
-/**
- * The delivery promise is the ERP's own rule: free delivery over its threshold
- * only while the shop offers it, otherwise the promise every order keeps.
- */
-export function deliveryPromise(shipping) {
-  const threshold = Number(shipping?.freeShippingThreshold);
-  if (shipping?.freeShippingEnabled && Number.isFinite(threshold) && threshold > 0) {
-    return `Free delivery over ${takaLabel(threshold)}`;
-  }
-  return "Cash on delivery across Bangladesh";
-}
 
 function Pill({ Icon, label, href, className = "" }) {
   return (
@@ -87,11 +71,15 @@ export default function TopStrip({ text, link }) {
     );
   }
 
+  // Only what the ERP says (lib/delivery.js): the free-delivery rule or cash on
+  // delivery while they are switched on, and links to the policies that hold
+  // the details — no number the ERP does not have.
+  const delivery = deliveryHeadline(settings);
   const promises = [
-    { Icon: Truck, label: deliveryPromise(settings?.shipping), href: "/shipping" },
-    { Icon: RefreshCw, label: "7-day easy exchange", href: "/returns" },
+    delivery && { Icon: Truck, label: delivery, href: "/shipping" },
+    { Icon: RefreshCw, label: "Returns & exchanges", href: "/returns" },
     { Icon: null, label: "New arrivals", href: "/shop?newArrival=true" },
-  ];
+  ].filter(Boolean);
 
   return (
     <div className="h-12 bg-paper flex items-center justify-center px-5">

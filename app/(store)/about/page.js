@@ -21,22 +21,14 @@ const VALUES = [
     desc: "We curate styles that transcend seasons — classic silhouettes with a modern sensibility that works for every occasion.",
   },
   {
-    title: "Inclusive fashion",
-    desc: "From toddlers to adults, Orvo dresses every member of the family with the same commitment to style, comfort, and quality.",
-  },
-  {
     title: "Rooted in Bangladesh",
     desc: "Proudly Bangladeshi, we understand our customer's lifestyle, climate, and taste. Every collection is designed with you in mind.",
   },
 ];
 
-// Only figures the shop states elsewhere (the Terms' delivery coverage) or that
-// describe the shop itself. Counts of customers and products were removed: the
-// catalogue did not back "500+ products", and nothing backed "5,000+".
-const FACTS = [
-  { value: "64", label: "Districts we deliver to" },
-  { value: "2022", label: "Founded" },
-];
+// No figures on this page: counts of customers, products and districts and a
+// founding year were written in here with nothing behind them, and the catalogue
+// contradicted "500+ products". Add one back only from a real source.
 
 export default function AboutPage() {
   return (
@@ -56,7 +48,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="container-custom py-12 md:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-16">
+        <div className="max-w-[760px]">
           <div>
             <p className="text-[13px] font-medium text-smoke">Who we are</p>
             <h2 className="mt-3 text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
@@ -69,25 +61,15 @@ export default function AboutPage() {
               <p>
                 We&apos;ve built our brand around the idea that clothing tells a story. Every fabric, every cut, and every stitch is chosen with intention — to help our customers feel confident and express who they are.
               </p>
-              <p>Today, we deliver across all 64 districts of Bangladesh.</p>
             </div>
           </div>
-
-          <dl className="grid grid-cols-2 gap-4">
-            {FACTS.map(({ value, label }) => (
-              <div key={label} className="card-quiet p-6">
-                <dt className="text-[13px] text-smoke">{label}</dt>
-                <dd className="mt-2 text-[36px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
       {/* Values */}
       <section className="container-custom">
         <h2 className="section-title">What we stand for</h2>
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-3">
           {VALUES.map(({ title, desc }, i) => (
             <div key={title} className="card-quiet p-6 sm:p-7">
               <p className="index-mark">0{i + 1}</p>

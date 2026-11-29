@@ -5,6 +5,7 @@ import { ArrowUpRight, Truck, RefreshCw, MessageCircle, Phone, Users } from "luc
 import { useSettings } from "@/context/SettingsContext";
 import { normalizeSiteInfo, telHref } from "@/lib/siteInfo";
 import Wordmark from "@/components/brand/Wordmark";
+import { deliveryHeadline } from "@/lib/delivery";
 
 const COLUMNS = [
   {
@@ -34,12 +35,6 @@ const COLUMNS = [
   },
 ];
 
-/** "Tk 1,500" from the ERP's free-delivery threshold (whole taka, display only). */
-function takaLabel(amount) {
-  const n = Number(amount);
-  return `Tk ${(Number.isFinite(n) ? n : 0).toLocaleString("en-BD")}`;
-}
-
 // The shop's footer, every figure in it from the brand ERP's Website → Settings:
 // the delivery promise (the free-delivery rule), the contact details, the
 // social profiles, the ways to pay, and the shop's group (COMMUNITY_GROUP_URL on
@@ -54,18 +49,11 @@ export default function Footer() {
   const groupUrl = settings?.communityGroupUrl || social.facebook || "";
   const whatsapp = settings?.siteInfo?.whatsappNumber || "";
 
-  const shipping = settings?.shipping;
-  const threshold = Number(shipping?.freeShippingThreshold);
-  const freeOver = shipping?.freeShippingEnabled && Number.isFinite(threshold) && threshold > 0 ? threshold : null;
+  const delivery = deliveryHeadline(settings);
 
   const promises = [
-    {
-      Icon: Truck,
-      title: freeOver ? `Free over ${takaLabel(freeOver)}` : "Cash on delivery",
-      note: "Nationwide delivery",
-      href: "/shipping",
-    },
-    { Icon: RefreshCw, title: "7-day exchange", note: "Wrong size? Send it back", href: "/returns" },
+    { Icon: Truck, title: delivery || "Delivery", note: "See delivery fees", href: "/shipping" },
+    { Icon: RefreshCw, title: "Returns & exchanges", note: "How to send something back", href: "/returns" },
     whatsapp
       ? { Icon: MessageCircle, title: "Message us", note: "On WhatsApp", href: `https://wa.me/${whatsapp}`, external: true }
       : phone

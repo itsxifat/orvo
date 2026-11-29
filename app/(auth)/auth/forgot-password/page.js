@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
           <p className="text-[15px] text-smoke leading-relaxed mt-3">
             If an account exists for{" "}
             <span className="font-medium text-ink">{sentTo}</span>, a reset link is on its way.
-            It expires in an hour.
+            Use it soon: the link expires.
           </p>
 
           <div className="rounded-2xl bg-haze p-5 mt-7">

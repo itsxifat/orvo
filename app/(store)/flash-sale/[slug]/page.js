@@ -21,7 +21,7 @@ function seoOf(sale) {
   return {
     title: clip(`${sale.title}${off > 0 ? ` — up to ${off}% off` : ""}`, 70),
     description: clip(
-      `${sale.subtitle ? `${sale.subtitle} ` : ""}${count} limited-stock deal${count === 1 ? "" : "s"}${off > 0 ? `, up to ${off}% off` : ""}. ${when} Cash on delivery across Bangladesh.`,
+      `${sale.subtitle ? `${sale.subtitle} ` : ""}${count} limited-stock deal${count === 1 ? "" : "s"}${off > 0 ? `, up to ${off}% off` : ""}. ${when}`,
       160
     ),
   };

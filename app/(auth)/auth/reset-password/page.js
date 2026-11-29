@@ -51,8 +51,8 @@ function ResetPasswordForm() {
           This reset link is not valid
         </h1>
         <p className="text-[15px] text-smoke leading-relaxed mt-3">
-          Reset links work once and expire after an hour. Request a fresh one and we will email it
-          straight away.
+          It may be incomplete — links sometimes break when copied from an email. Request a fresh one
+          and we will email it straight away.
         </p>
         <Link href="/auth/forgot-password" className="btn-primary w-full mt-7">
           Request a new link

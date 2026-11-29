@@ -20,7 +20,7 @@ export async function generateMetadata() {
   const off = live.reduce((m, s) => Math.max(m, s.stats.maxDiscount), 0);
   const names = live.map((s) => s.title).slice(0, 3).join(", ");
   const description = live.length
-    ? `On now at ${siteName}: ${names}${off > 0 ? ` — up to ${off}% off` : ""}. Limited-time prices on limited stock, cash on delivery across Bangladesh.`
+    ? `On now at ${siteName}: ${names}${off > 0 ? ` — up to ${off}% off` : ""}. Limited-time prices on limited stock${site?.paymentGateways?.cod?.enabled !== false ? ", cash on delivery across Bangladesh" : ""}.`
     : upcoming.length
     ? `Coming soon at ${siteName}: ${upcoming.map((s) => s.title).slice(0, 3).join(", ")}. Limited-time prices on limited stock.`
     : `Limited-time prices on limited stock at ${siteName}. When a deal's gone, it's gone.`;

@@ -61,7 +61,7 @@ export default function PaymentFollowUp({ orderNo, checking = false, canPay = fa
           <p className="text-[12px] text-smoke mt-0.5">
             {checking
               ? "This page updates by itself in a moment."
-              : "An unpaid online order is cancelled after an hour and its items go back on sale."}
+              : "Pay now to keep this order: an unpaid online order is cancelled and its items go back on sale."}
           </p>
         </div>
       </div>

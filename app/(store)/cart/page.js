@@ -26,7 +26,7 @@ function ShippingMeter({ subtotal, threshold }) {
           <Truck size={16} strokeWidth={2.2} className={unlocked ? "text-beam" : "text-ink"} />
         </span>
         <p className="text-[15px] font-semibold text-ink">
-          {unlocked ? "Free delivery unlocked" : `${formatPrice(remaining)} to free delivery`}
+          {unlocked ? "Delivery is free on this order" : `${formatPrice(remaining)} to free delivery`}
         </p>
       </div>
       <div className={`h-2 rounded-full overflow-hidden ${unlocked ? "bg-ink/15" : "bg-haze"}`}>
